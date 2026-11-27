@@ -1,0 +1,205 @@
+# bootstrap-knowledge
+
+An [Agent Skill](https://code.claude.com/docs/en/skills) that turns a folder you already have into a
+small, verified Markdown knowledge base — and wires it to the entry points your tools actually read, so
+people and agents land on the same single source.
+
+- **Runs in** — Claude Code, OpenAI Codex, Cursor, Hermes Agent
+- **Writes entry points for** — Codex (`AGENTS.md`), Claude Code (`CLAUDE.md`), Cursor
+  (`.cursor/rules/`), GitHub Copilot (`.github/copilot-instructions.md`), Gemini CLI (`GEMINI.md`)
+
+Those are two different lists. You run the skill in one of the first group; it wires whichever of the
+second group your team actually uses.
+
+It works on code repositories and on ordinary work folders alike: accounting, sales, HR, operations,
+research. It does not assume you are in a software project.
+
+## Why
+
+Most "document your project" attempts produce either a wall of generated stubs nobody reads, or three
+copies of the same rules in `AGENTS.md`, `CLAUDE.md` and a Cursor rule that drift apart within a month.
+
+This skill does the opposite:
+
+- **Survey first, write second.** It reads what is already there before proposing anything, and it
+  changes nothing until you confirm the plan.
+- **One canonical source.** The shared instructions live in exactly one file. Every tool entry point is
+  a thin pointer to it, so a rule change is a one-file edit.
+- **Describe sources, never copy them.** Balances, customer records, contracts and credentials stay
+  where they are. The knowledge base says how to find and read them.
+- **Task-oriented.** The hub README answers *"to do this work, what do I read first and which sources
+  do I check?"* — not "here is a list of files".
+- **Honest reporting.** It distinguishes what it executed from what it only confirmed by file layout,
+  and it tells you what it could not read.
+- **Run once, not every time.** You do not re-invoke it to get the benefit. The entry points it writes
+  are what the next agent — yours or a teammate's — reads on its own.
+
+## What it produces
+
+In the folder you point it at, after you confirm the plan:
+
+```
+<your folder>/
+├── README.md             # extended: purpose + link to the hub (existing content preserved)
+├── AGENTS.md             # canonical shared agent instructions (Codex, Cursor, Copilot read this)
+├── CLAUDE.md             # thin pointer: `@AGENTS.md`
+└── <hub>/                # name and location are yours to choose
+    ├── README.md         # scope, reading order, task index, topic index
+    ├── sources.md        # where the real material lives and how to find it
+    ├── <topic>.md        # working knowledge, one topic per document
+    └── upkeep.md         # how to add and update content
+```
+
+The hub folder is **not** fixed to `context/`. You pick the name, the location, and the document
+language when the skill asks — headings and filenames are written in your language, not in English.
+
+The hub `README.md` is the part that matters. It is organized by task, not by filename, so the first
+thing a reader sees is the route from a job to the documents and the sources it needs:
+
+```markdown
+# orderflow-api knowledge base
+
+What this covers: module ownership, the billing rules we keep re-deciding, how a release ships.
+What this does not cover: live invoice data and customer records — see sources.md.
+
+## By task
+| I need to…             | Read            | Then check                        |
+|------------------------|-----------------|-----------------------------------|
+| Change an invoice rule | architecture.md | src/billing/InvoiceService.java   |
+| Ship a change          | release.md      | the pipeline UI (via sources.md)  |
+
+## Status
+Confirmed from the repository: module split, table ownership, release flow.
+Unverified: the per-country tax rules the billing code applies are not documented anywhere here —
+do not infer them from the code. Last reviewed: 2026-11-27.
+```
+
+That last block is the habit the skill enforces everywhere: what is confirmed, what is still open, and
+when it was last looked at.
+
+## Install
+
+### Claude Code
+
+From this repository, as a plugin marketplace:
+
+```
+/plugin marketplace add dove-kim/bootstrap-knowledge
+/plugin install bootstrap-knowledge@bootstrap-knowledge
+```
+
+Or copy the skill into your skills directory:
+
+```bash
+git clone https://github.com/dove-kim/bootstrap-knowledge.git
+cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.claude/skills/
+```
+
+### Codex, Cursor and Hermes
+
+All three read the shared `~/.agents/skills/` convention, so one copy serves them:
+
+```bash
+git clone https://github.com/dove-kim/bootstrap-knowledge.git
+mkdir -p ~/.agents/skills
+cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.agents/skills/
+```
+
+Codex and Cursor pick it up as-is; Hermes needs one line of config.
+
+PowerShell equivalents, the Hermes config line, project- and repository-scope installs, and Cursor's
+Cloud Agent caveat are in [docs/install.md](docs/install.md).
+
+## Use
+
+Every supported tool can pick the skill up from the task itself — "build a knowledge base in this
+folder", "set up AGENTS.md here", "organize this folder so agents can find things". You can also call it
+by name:
+
+| Tool | Explicit invocation |
+|---|---|
+| Claude Code | `/bootstrap-knowledge` |
+| Codex | `$bootstrap-knowledge`, or pick it from `/skills` |
+| Cursor | `/` in Agent chat, then select it; `Alt+Enter` keeps it on as a Custom Mode |
+| Hermes Agent | `/bootstrap-knowledge` |
+
+Run it **in the folder you want documented**. It surveys, shows you a proposed structure, asks the open
+questions once, and then writes the files. After that, call it again only to extend the hub — day to
+day, the entry points do the work.
+
+## Update
+
+```bash
+cd bootstrap-knowledge && git pull
+```
+
+Then re-copy the skill directory if you installed by copy. With the Claude Code plugin install,
+`/plugin marketplace update bootstrap-knowledge` refreshes it.
+
+## Scope and limits
+
+**Supported**
+
+- Runs in Claude Code, OpenAI Codex, Cursor and Hermes Agent — each verified against that vendor's own
+  documentation. The skill declares only `name` and `description` and ships no scripts, MCP server or
+  hooks, so other `SKILL.md`-reading agents should load it unchanged; those paths are not verified.
+- Any local folder: code repository or business/work folder.
+- Extending an existing knowledge base in place, rather than creating a second one.
+- Entry points for Codex (`AGENTS.md`), Claude Code (`CLAUDE.md` with an `@AGENTS.md` import), Cursor
+  (`.cursor/rules/*.mdc` + `AGENTS.md`), GitHub Copilot (`.github/copilot-instructions.md` + `AGENTS.md`),
+  Gemini CLI (`GEMINI.md`, or `context.fileName` pointed at `AGENTS.md`).
+
+**Deliberately not done**
+
+- No execution of the workspace's code, macros or scripts; no database connections; no network calls.
+- No uploading or syncing your material anywhere.
+- No moving, renaming or deleting your existing files — those need a separate approval.
+- No copying of credentials, personal data or transaction records into Markdown.
+- No invented filenames: every entry point is checked against current vendor documentation, and anything
+  unverified is reported as unverified rather than asserted.
+
+**Known gaps (0.1.0)**
+
+The skill asks its users to separate what they executed from what they only confirmed on paper. The
+same standard applied to this release:
+
+- **Entry-point discovery is confirmed by configuration, not by execution.** Every filename and path
+  was read from the vendor's own documentation on 2026-11-27, but no run of Codex, Cursor, Copilot or
+  Gemini CLI was observed picking up a generated file.
+- **No end-to-end user run is recorded yet.** The workflow was exercised against synthetic folders
+  during development, not against a real workspace by someone other than the author.
+- **Copilot and Gemini CLI are wiring targets only.** Whether this skill itself loads in those tools
+  was not checked — they appear in the second list at the top, not the first.
+- **Auto-discovery reaches only agents that read local folders.** A chat environment with no file
+  access will not pick these files up, and the skill says so rather than implying otherwise.
+
+If you run it somewhere and it works — or does not — an issue saying which tool and what happened is
+the most useful thing you can send.
+
+## Repository layout
+
+```
+.
+├── skills/bootstrap-knowledge/
+│   ├── SKILL.md            # the canonical skill — every tool reads this exact file
+│   └── references/         # loaded only when the relevant step needs them
+├── .claude-plugin/         # Claude Code plugin + marketplace manifests
+├── .codex-plugin/          # Codex plugin manifest, for OpenAI directory submission
+├── assets/                 # logo and composer icon
+├── docs/install.md         # per-tool install guide
+└── package.sh              # builds the submission ZIP into dist/
+```
+
+`skills/bootstrap-knowledge/SKILL.md` is the single source. The Claude and Codex manifests both point at
+the same directory; nothing is duplicated between them.
+
+## Contributing
+
+Issues and pull requests welcome. Keep `SKILL.md` short and move long or tool-specific procedure into
+`references/` — that split is what keeps the skill cheap to load.
+
+Release notes live on the repository's [Releases](https://github.com/dove-kim/bootstrap-knowledge/releases) page.
+
+## License
+
+[MIT](LICENSE).

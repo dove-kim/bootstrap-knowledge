@@ -1,0 +1,23 @@
+{
+  "name": "bootstrap-knowledge",
+  "owner": {
+    "name": "dove-kim",
+    "url": "https://github.com/dove-kim"
+  },
+  "metadata": {
+    "description": "Bootstrap a Markdown knowledge base in any work folder"
+  },
+  "plugins": [
+    {
+      "name": "bootstrap-knowledge",
+      "source": "./",
+      "description": "Survey a folder and build or extend a small Markdown knowledge base, wired to the agent entry points your tools actually read.",
+      "category": "productivity",
+      "author": {
+        "name": "dove-kim"
+      },
+      "homepage": "https://github.com/dove-kim/bootstrap-knowledge",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Bootstrap Knowledge">
+  <rect width="512" height="512" rx="96" fill="#2F6F4F"/>
+  <g fill="none" stroke="#EAF5EE" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 136h112a40 40 0 0 1 40 40v216a32 32 0 0 0-32-32H128z"/>
+    <path d="M384 136H272a40 40 0 0 0-40 40v216a32 32 0 0 1 32-32h120z"/>
+  </g>
+  <g fill="#9FE3BE">
+    <circle cx="336" cy="200" r="14"/>
+    <circle cx="336" cy="256" r="14"/>
+    <circle cx="336" cy="312" r="14"/>
+  </g>
+</svg>

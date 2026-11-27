@@ -1,0 +1,36 @@
+{
+  "name": "bootstrap-knowledge",
+  "version": "0.1.0",
+  "description": "Survey the folder you have open and build or extend a small Markdown knowledge base in it, wired to the agent entry points your tools actually read (AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions) with one canonical source. Works for code repositories and for accounting, sales, HR, operations and research folders alike.",
+  "author": {
+    "name": "dove-kim",
+    "url": "https://github.com/dove-kim"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Bootstrap Knowledge",
+    "shortDescription": "Build a Markdown knowledge hub",
+    "longDescription": "Bootstrap Knowledge surveys the folder you have open — a code repository or a business folder for accounting, sales, HR, operations or research — and builds a small Markdown knowledge base inside it. It starts read-only: it reads the existing README, AGENTS.md, CLAUDE.md and any current index, works out what the material is and which tasks repeat, and records what it could not read. It then asks the open questions once (hub name and location, readers, document language, scope, canonical sources, sensitivity, which tools should auto-discover it) and builds what you confirm.\n\nThe hub it writes answers one question: to do this work, what do I read first and which sources do I check? Source material stays where it is and is described, never copied — so changing figures, customer records and credentials never get duplicated into Markdown. Entry points are wired to the files each tool actually reads, verified against current vendor documentation, and every one of them is a thin pointer to a single canonical source instead of another copy of the rules. It finishes by verifying links, index coverage, canonical relationships and that nothing existing was disturbed, and reports which discovery it executed versus only confirmed by file layout.",
+    "developerName": "dove-kim",
+    "category": "productivity",
+    "capabilities": [
+      "Surveys a folder read-only and reports what it could not read",
+      "Extends an existing knowledge base instead of creating a second one",
+      "Writes a task-oriented Markdown hub with a source guide and upkeep doc",
+      "Wires AGENTS.md, CLAUDE.md and other tool entry points to one canonical source",
+      "Verifies links, canonical relationships and that existing files are unchanged"
+    ],
+    "websiteURL": "https://github.com/dove-kim/bootstrap-knowledge",
+    "supportURL": "https://github.com/dove-kim/bootstrap-knowledge/issues",
+    "defaultPrompt": [
+      "Build a Markdown knowledge base in this folder",
+      "Set up AGENTS.md and a knowledge hub here",
+      "Extend this repo's existing docs into a knowledge base"
+    ],
+    "brandColor": "#2F6F4F",
+    "brandColorDark": "#7FC9A3",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/composer-icon.svg"
+  }
+}

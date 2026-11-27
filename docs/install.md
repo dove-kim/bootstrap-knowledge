@@ -1,0 +1,153 @@
+# Install
+
+Paths below come from the vendors' own documentation, read on **2026-11-27**. Re-check before relying
+on them.
+
+## One location covers three tools
+
+Codex, Cursor and Hermes Agent all read the shared `~/.agents/skills/` convention. Install once there
+and all three pick the skill up:
+
+```bash
+git clone https://github.com/dove-kim/bootstrap-knowledge.git
+mkdir -p ~/.agents/skills
+cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.agents/skills/
+```
+
+PowerShell:
+
+```powershell
+git clone https://github.com/dove-kim/bootstrap-knowledge.git; New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null; Copy-Item -Recurse bootstrap-knowledge\skills\bootstrap-knowledge "$env:USERPROFILE\.agents\skills\"
+```
+
+Codex and Cursor need nothing further. Hermes needs one config line — see its section below.
+
+Claude Code does not read `~/.agents/skills/`; use its own section.
+
+To share it with everyone working in one repository instead of installing per machine, commit the skill
+to that repository's `.agents/skills/bootstrap-knowledge/`. Codex and Cursor both read that path from a
+checkout; Hermes reads it after `hermes skills trust`.
+
+## Claude Code
+
+### Option A — plugin from this repository (recommended)
+
+```
+/plugin marketplace add dove-kim/bootstrap-knowledge
+/plugin install bootstrap-knowledge@bootstrap-knowledge
+```
+
+`/plugin marketplace add` accepts an `owner/repo` shorthand, a Git URL, or a local path. The
+repository's `.claude-plugin/marketplace.json` lists one plugin whose source is the repository root, so
+the install picks up `skills/bootstrap-knowledge/` directly.
+
+Update later with `/plugin marketplace update bootstrap-knowledge`.
+
+### Option B — copy the skill
+
+Claude Code loads skills from `~/.claude/skills/<name>/SKILL.md` (personal) and
+`.claude/skills/<name>/SKILL.md` (project).
+
+```bash
+cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.claude/skills/
+```
+
+```powershell
+Copy-Item -Recurse bootstrap-knowledge\skills\bootstrap-knowledge "$env:USERPROFILE\.claude\skills\"
+```
+
+For a single project instead, copy into `<project>/.claude/skills/` and commit it.
+
+Confirm with `/skills`.
+
+## OpenAI Codex
+
+Codex scans these locations for skill directories containing `SKILL.md`:
+
+| Scope | Path |
+|---|---|
+| Project | `$CWD/.agents/skills`, `$CWD/../.agents/skills`, `$REPO_ROOT/.agents/skills` |
+| User | `$HOME/.agents/skills` |
+| Admin | `/etc/codex/skills` |
+
+> `~/.codex/skills` is not a documented Codex path. Do not install there for Codex — although Cursor
+> does read it, see below.
+
+The shared install at the top of this page covers the user scope. For a project, commit the skill to
+that repository's `.agents/skills/`:
+
+```bash
+mkdir -p <your-repo>/.agents/skills
+cp -r skills/bootstrap-knowledge <your-repo>/.agents/skills/
+```
+
+Confirm with `/skills` in Codex, or invoke it as `$bootstrap-knowledge`.
+
+## Cursor
+
+Cursor discovers skills at startup from:
+
+| Scope | Path |
+|---|---|
+| Project | `.agents/skills/`, `.cursor/skills/` |
+| User | `~/.agents/skills/`, `~/.cursor/skills/` |
+| Compatibility | `.claude/skills/`, `.codex/skills/`, `~/.claude/skills/`, `~/.codex/skills/` |
+
+So the shared install already works, and so does a Claude Code install — Cursor reads
+`~/.claude/skills/` too. To keep it in Cursor's own directory instead:
+
+```bash
+cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.cursor/skills/
+```
+
+Invoke by typing `/` in Agent chat and selecting it, or let Cursor pick it from the description. To keep
+it on for a whole session, use it as a Custom Mode (`Alt+Enter`). Discovered skills are listed under
+**Customize → Skills**.
+
+> Personal skills in `~/.cursor/skills/` are not sent to Cloud Agents unless you turn on
+> **Settings → Agents → Sync Skills for Cloud Agents**. Skills in `~/.agents/skills/` are never copied
+> to Cloud Agents. For a Cloud Agent or an automation, commit the skill to the repository's
+> `.cursor/skills/` instead.
+
+## Hermes Agent
+
+Hermes keeps its skills in `~/.hermes/skills/`, organized by category:
+
+```bash
+mkdir -p ~/.hermes/skills/knowledge
+cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.hermes/skills/knowledge/
+```
+
+Or point Hermes at the shared directory instead of keeping a second copy. Add `external_dirs` under
+`skills` in `~/.hermes/config.yaml`:
+
+```yaml
+skills:
+  external_dirs:
+    - ~/.agents/skills
+```
+
+Non-existent paths are skipped silently. When the same skill name appears in more than one place, the
+precedence is `project → ~/.hermes/skills/ → skills.create_dir → external_dirs`, and the shadowed copy
+is logged.
+
+For a project-level install, Hermes scans `<project-root>/.hermes/skills/` and
+`<project-root>/.agents/skills/`, but only after you run `hermes skills trust` in that checkout.
+
+Every installed skill is available as a slash command, so `/bootstrap-knowledge` works once it is loaded.
+
+## Other agents
+
+The skill declares only `name` and `description` in its frontmatter and ships no scripts, MCP server or
+hooks, so any agent that reads a `SKILL.md` directory and can read and write local files should run it
+unchanged. Paths for agents other than the four above have not been verified against vendor
+documentation — check your agent's own docs.
+
+Where an agent has no skill support at all, point it at `skills/bootstrap-knowledge/SKILL.md` directly;
+it is a plain procedure document with no tool-specific calls.
+
+## Verifying the install
+
+Open a folder and ask the agent to "build a Markdown knowledge base in this folder". The skill should
+begin by surveying the folder read-only and should not write anything before asking you to confirm the
+structure. If it starts writing immediately, the skill was not loaded and the model is improvising.
