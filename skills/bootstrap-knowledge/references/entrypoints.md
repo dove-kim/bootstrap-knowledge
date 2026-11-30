@@ -1,6 +1,12 @@
 # Entry point reference
 
 Read during step 4, and again at step 5 for the update-conditions table in the `AGENTS.md` template.
+
+> The per-tool filenames and the update-conditions table also appear, condensed, in
+> `knowledge-upkeep/references/adopt.md`. The two skills are installed independently, so neither can
+> reference the other's files — the duplication is deliberate. A correction to one is wrong until it
+> is made in both.
+
 Every filename below is taken from the vendor's own documentation, with the page
 cited. Re-check before relying on a rule: these change often.
 
