@@ -33,6 +33,9 @@ This skill does the opposite:
   and it tells you what it could not read.
 - **Run once, not every time.** You do not re-invoke it to get the benefit. The entry points it writes
   are what the next agent — yours or a teammate's — reads on its own.
+- **It says when it has gone stale.** The canonical file carries a short, specific list of what
+  leaves a document out of date, so the next agent raises it instead of working around it — and asks
+  before editing, rather than rewriting your documentation behind you.
 
 ## What it produces
 

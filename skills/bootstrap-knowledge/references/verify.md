@@ -42,6 +42,18 @@ The Content and Structure items below check, after the fact, the writing convent
 - [ ] For Claude Code: a `CLAUDE.md` exists that imports `AGENTS.md`, since `AGENTS.md` alone is read
       only when no `CLAUDE.md` is present at or above the working directory.
 
+**Self-maintenance**
+- [ ] The canonical entry point lists the conditions that leave a document out of date — not only a
+      link to the maintenance document.
+- [ ] Each condition names which document goes stale.
+- [ ] The list says what does *not* require a documentation change.
+- [ ] It requires the agent to report a stale document, and limits editing without asking to the two
+      cases that justify it: the user asked for the documentation to be kept current, or the fix is a
+      line or two inside the area already being worked on.
+- [ ] It never authorizes a documentation edit that the user would find only afterwards.
+- [ ] The conditions are few and specific. A condition that fires on every task, or an instruction
+      that only says to keep documentation current, counts as a failure here.
+
 ## When a check fails
 
 The response differs by kind. Do not treat every failure as something to quietly fix.
@@ -55,6 +67,8 @@ The response differs by kind. Do not treat every failure as something to quietly
 | Absolute personal paths | Replace with a relative path, or with an access route if the material is outside the folder. |
 | **An existing file changed that you did not intend to change** | **Stop. Tell the user what changed and show the difference. Do not revert it yourself** — an unrequested revert is a second unrequested change, and your copy of "before" may be wrong. |
 | An entry point is at a filename you could not verify | Remove the file and report it as unverified. A file that looks wired but is not is worse than none. |
+| The update conditions are vague, or fire on every task | Rewrite them as specific cases, each naming the file that goes stale. An instruction that always applies is read as none. |
+| The update conditions let an agent edit documentation without asking | Add the threshold back. Self-maintenance is a duty to notice and report; silent edits are the unrequested changes this checklist exists to catch. |
 
 After any fix, re-run the affected checks. A fix that breaks a link elsewhere is common.
 

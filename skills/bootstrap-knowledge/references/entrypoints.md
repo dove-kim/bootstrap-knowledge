@@ -1,6 +1,7 @@
 # Entry point reference
 
-Read during step 4. Every filename below is taken from the vendor's own documentation, with the page
+Read during step 4, and again at step 5 for the update-conditions table in the `AGENTS.md` template.
+Every filename below is taken from the vendor's own documentation, with the page
 cited. Re-check before relying on a rule: these change often.
 
 > Verified against the linked pages on **2026-11-27**. **If more than three months have passed, re-read
@@ -173,10 +174,37 @@ and should be corrected.
 - Do not run the material's macros or scripts, connect to databases, or send anything externally.
 - Do not assume what the material does not state. Record it as unverified and ask.
 
-## When you learn something new
-Follow [`<hub>/upkeep.md`](<hub>/upkeep.md): find the canonical document, update it there, and update
-the index. Do not add a second copy of a rule.
+## Keeping this current
+When one of these happens, say so before you finish, and name the document that is now wrong.
+Do not edit documentation silently, and do not save it for later as a follow-up task.
+
+| What happened | What is now out of date |
+|---|---|
+| You changed something a document states as a rule | That document |
+| You settled a judgment rule that no document states | The topic document it belongs to, and the index |
+| Source material moved, changed format, or changed its refresh cadence | Its entry in `<hub>/sources.md` |
+| You proceeded on an assumption you could not confirm | Wherever that assumption was needed |
+
+Nothing else requires one. Routine work, one-off fixes, and anything already documented correctly do
+not.
+
+Make the edit in the same change as the work that caused it when the user has already asked you to
+keep the documentation current, or when you are editing that document's own area and the fix is a
+line or two. Otherwise report it and let the user decide. Either way the change appears in what you
+report — never as a file they find altered later.
+[`<hub>/upkeep.md`](<hub>/upkeep.md) has the procedure: find the canonical document, edit it there,
+update the index, never add a second copy of a rule.
 ```
+
+The table is the part that makes the knowledge base maintain itself, and it only works if it is in
+this file. An agent reads the canonical entry point before working; it does not go looking for a
+maintenance document it has no reason to open. Keep the conditions concrete and few — see step 5.
+
+**Noticing is required; writing is not.** The table obliges an agent to *report* that a document went
+stale. It does not authorize editing files outside what the user asked for — an unrequested
+documentation commit is still an unrequested change, and a knowledge base that rewrites itself behind
+the user is worse than one that is a week out of date. Keep the asking threshold in the template;
+removing it is how this turns into drift the user never agreed to.
 
 `CLAUDE.md` — the documented way to reuse `AGENTS.md`:
 

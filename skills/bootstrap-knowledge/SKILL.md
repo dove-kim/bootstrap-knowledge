@@ -137,7 +137,8 @@ Never create reference cycles.
 The shared agent instructions should state: what this space is and what the material is; which document
 to read before working; how to find further documents and sources per task; which source is canonical;
 the boundaries on sensitive data, file changes, and external execution; that unverified things are not
-to be assumed; and how to record new knowledge found during work.
+to be assumed; and the conditions under which an agent must update the documentation as it works
+(step 5 — these belong in this file, not only in the maintenance document).
 
 Preserve existing entry points and user settings. If replacing, moving, or changing a global setting is
 needed, show the change and get separate approval. A large subarea may get its own nested guidance that
@@ -148,9 +149,28 @@ environments with no file access. Do not claim every LLM picks this up automatic
 
 `references/entrypoints.md` has the verified discovery rules per tool and the thin-pointer templates.
 
-## Step 5 — Document how it grows
+## Step 5 — Make it keep itself current
 
-Write the maintenance procedure into the knowledge base:
+A knowledge base written once is wrong within weeks. Two things have to be written, and they belong
+in different places.
+
+**The conditions go in the canonical entry point** — the `AGENTS.md` from step 4, because that is the
+file an agent reads before working. A rule it would have to go looking for does not fire. Write a
+short list of the cases that leave a document out of date, each naming which document, and say what
+does *not* require one.
+
+What those conditions oblige is **noticing and saying so, not writing**. An agent that quietly edits
+documentation during someone else's task has made an unrequested change, which this skill forbids
+everywhere else. Let it make the edit in the same change only when the user has asked it to keep the
+documentation current, or when it is already working in that document's area and the fix is a line or
+two; otherwise it reports and the user decides. Either way the change is named in the report.
+
+Four or five conditions is right. A list that fires on every task is ignored, and so is a vague one:
+"keep the documentation up to date" changes no behavior. `references/entrypoints.md` has the table to
+adapt.
+
+**The procedure goes in the maintenance document** inside the knowledge base, read once a condition
+actually fires:
 
 1. Find the existing index and the canonical document.
 2. If it belongs to an existing topic, update that document.
