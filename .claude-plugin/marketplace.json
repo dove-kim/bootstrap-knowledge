@@ -11,7 +11,7 @@
     {
       "name": "bootstrap-knowledge",
       "source": "./",
-      "description": "Survey a folder and build or extend a small Markdown knowledge base, wired to the agent entry points your tools actually read.",
+      "description": "Build a small Markdown knowledge base in a folder, and keep it current — wired to the agent entry points your tools actually read.",
       "category": "productivity",
       "author": {
         "name": "dove-kim"

@@ -1,6 +1,6 @@
 ---
 name: bootstrap-knowledge
-description: Survey the folder the user has open and build or extend a small Markdown knowledge base in it, with agent entry points (AGENTS.md, CLAUDE.md, and other tool-recognized files) that point back to one canonical source. Use when the user asks to organize a workspace's knowledge, create a context/docs/knowledge hub, write onboarding or handover notes, make a repo or business folder agent-readable, or set up AGENTS.md / CLAUDE.md. Works for code repositories and for non-code work folders (accounting, sales, HR, operations, research) alike.
+description: Survey the folder the user has open and build a small Markdown knowledge base in it from nothing, with agent entry points (AGENTS.md, CLAUDE.md, and other tool-recognized files) that point back to one canonical source. Use when the user asks to organize a workspace's knowledge, create a context/docs/knowledge hub, write onboarding or handover notes, make a repo or business folder agent-readable, or set up AGENTS.md / CLAUDE.md. Works for code repositories and for non-code work folders (accounting, sales, HR, operations, research) alike. Use knowledge-upkeep instead when the folder already has documentation to update, extend, or wire up.
 ---
 
 # Bootstrap a knowledge base
@@ -17,6 +17,10 @@ and verify. Do not stop at a proposal.
   just write it. Do not create a hub around it.
 - **Generated reference material.** API docs from code, schema dumps, type references — those belong to
   a generator, not to a hand-written knowledge base.
+- **Documentation already exists here.** A knowledge base, a `docs/` tree, a handbook, a wiki export —
+  updating, extending, or wiring that up is `knowledge-upkeep`'s job, not this one. Say so and switch.
+  If that skill is not installed, you may extend what is here in place, but never build a second hub
+  beside the first.
 - **The folder is already well organized** and the user's actual request is narrower (reorganize one
   area, fix the links, write one missing topic). Do that instead, and say why you did not build a hub.
 - **A one-off answer.** A question about the folder is a question, not a request for documentation.
@@ -73,7 +77,8 @@ Goal: know what this folder is for, what work repeats in it, and what guidance a
    conventions are already in use.
 4. Open a handful of representative files only — enough to confirm the conventions you inferred.
 5. Record what you could **not** read (binary, locked, encrypted, out of scope) and what you did not look at.
-6. If a knowledge base already exists, do not create a second one. Plan to extend it in place.
+6. If a knowledge base already exists, stop and say so — that is `knowledge-upkeep`'s job. Where it
+   is not installed, plan to extend what exists in place. Never create a second hub beside the first.
 
 `references/survey.md` has the per-domain signals to look for and a file-triage order.
 

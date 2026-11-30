@@ -11,13 +11,13 @@ and all three pick the skill up:
 ```bash
 git clone https://github.com/dove-kim/bootstrap-knowledge.git
 mkdir -p ~/.agents/skills
-cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.agents/skills/
+cp -r bootstrap-knowledge/skills/* ~/.agents/skills/
 ```
 
 PowerShell:
 
 ```powershell
-git clone https://github.com/dove-kim/bootstrap-knowledge.git; New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null; Copy-Item -Recurse bootstrap-knowledge\skills\bootstrap-knowledge "$env:USERPROFILE\.agents\skills\"
+git clone https://github.com/dove-kim/bootstrap-knowledge.git; New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null; Copy-Item -Recurse bootstrap-knowledge\skills\* "$env:USERPROFILE\.agents\skills\"
 ```
 
 Codex and Cursor need nothing further. Hermes needs one config line — see its section below.
@@ -49,11 +49,11 @@ Claude Code loads skills from `~/.claude/skills/<name>/SKILL.md` (personal) and
 `.claude/skills/<name>/SKILL.md` (project).
 
 ```bash
-cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.claude/skills/
+cp -r bootstrap-knowledge/skills/* ~/.claude/skills/
 ```
 
 ```powershell
-Copy-Item -Recurse bootstrap-knowledge\skills\bootstrap-knowledge "$env:USERPROFILE\.claude\skills\"
+Copy-Item -Recurse bootstrap-knowledge\skills\* "$env:USERPROFILE\.claude\skills\"
 ```
 
 For a single project instead, copy into `<project>/.claude/skills/` and commit it.
@@ -78,7 +78,7 @@ that repository's `.agents/skills/`:
 
 ```bash
 mkdir -p <your-repo>/.agents/skills
-cp -r skills/bootstrap-knowledge <your-repo>/.agents/skills/
+cp -r skills/* <your-repo>/.agents/skills/
 ```
 
 Confirm with `/skills` in Codex, or invoke it as `$bootstrap-knowledge`.
@@ -97,7 +97,7 @@ So the shared install already works, and so does a Claude Code install — Curso
 `~/.claude/skills/` too. To keep it in Cursor's own directory instead:
 
 ```bash
-cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.cursor/skills/
+cp -r bootstrap-knowledge/skills/* ~/.cursor/skills/
 ```
 
 Invoke by typing `/` in Agent chat and selecting it, or let Cursor pick it from the description. To keep
@@ -115,7 +115,7 @@ Hermes keeps its skills in `~/.hermes/skills/`, organized by category:
 
 ```bash
 mkdir -p ~/.hermes/skills/knowledge
-cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.hermes/skills/knowledge/
+cp -r bootstrap-knowledge/skills/* ~/.hermes/skills/knowledge/
 ```
 
 Or point Hermes at the shared directory instead of keeping a second copy. Add `external_dirs` under
@@ -138,16 +138,23 @@ Every installed skill is available as a slash command, so `/bootstrap-knowledge`
 
 ## Other agents
 
-The skill declares only `name` and `description` in its frontmatter and ships no scripts, MCP server or
-hooks, so any agent that reads a `SKILL.md` directory and can read and write local files should run it
+Both skills declare only `name` and `description` in their frontmatter and ship no scripts, MCP server
+or hooks, so any agent that reads a `SKILL.md` directory and can read and write local files should run it
 unchanged. Paths for agents other than the four above have not been verified against vendor
 documentation — check your agent's own docs.
 
-Where an agent has no skill support at all, point it at `skills/bootstrap-knowledge/SKILL.md` directly;
-it is a plain procedure document with no tool-specific calls.
+Where an agent has no skill support at all, point it at `skills/<name>/SKILL.md` directly;
+each is a plain procedure document with no tool-specific calls.
 
 ## Verifying the install
 
-Open a folder and ask the agent to "build a Markdown knowledge base in this folder". The skill should
-begin by surveying the folder read-only and should not write anything before asking you to confirm the
-structure. If it starts writing immediately, the skill was not loaded and the model is improvising.
+In a folder with no documentation, ask the agent to "build a Markdown knowledge base in this folder".
+`bootstrap-knowledge` should begin by surveying the folder read-only and should not write anything
+before asking you to confirm the structure.
+
+In a folder that already has docs, ask "check whether the docs in this folder are still accurate".
+`knowledge-upkeep` should come back with a list of specific changes and the evidence for each, and
+again write nothing until you agree to them.
+
+If either starts writing immediately, the skill was not loaded and the model is improvising. If the
+wrong one of the two runs, their descriptions are not separating cleanly — that is worth an issue.

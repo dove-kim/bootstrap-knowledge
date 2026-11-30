@@ -1,8 +1,13 @@
 # bootstrap-knowledge
 
-An [Agent Skill](https://code.claude.com/docs/en/skills) that turns a folder you already have into a
-small, verified Markdown knowledge base — and wires it to the entry points your tools actually read, so
-people and agents land on the same single source.
+Two [Agent Skills](https://code.claude.com/docs/en/skills) that turn a folder you already have into a
+small, verified Markdown knowledge base — and keep it that way — wired to the entry points your tools
+actually read, so people and agents land on the same single source.
+
+| Skill | Use it when |
+|---|---|
+| `bootstrap-knowledge` | The folder has no knowledge base yet. Survey, confirm, build, wire, verify. |
+| `knowledge-upkeep` | Documentation already exists — yours or someone else's. Find what drifted, agree the changes, make them, wire what was never wired. |
 
 - **Runs in** — Claude Code, OpenAI Codex, Cursor, Hermes Agent
 - **Writes entry points for** — Codex (`AGENTS.md`), Claude Code (`CLAUDE.md`), Cursor
@@ -95,7 +100,7 @@ Or copy the skill into your skills directory:
 
 ```bash
 git clone https://github.com/dove-kim/bootstrap-knowledge.git
-cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.claude/skills/
+cp -r bootstrap-knowledge/skills/* ~/.claude/skills/
 ```
 
 ### Codex, Cursor and Hermes
@@ -105,7 +110,7 @@ All three read the shared `~/.agents/skills/` convention, so one copy serves the
 ```bash
 git clone https://github.com/dove-kim/bootstrap-knowledge.git
 mkdir -p ~/.agents/skills
-cp -r bootstrap-knowledge/skills/bootstrap-knowledge ~/.agents/skills/
+cp -r bootstrap-knowledge/skills/* ~/.agents/skills/
 ```
 
 Codex and Cursor pick it up as-is; Hermes needs one line of config.
@@ -121,14 +126,15 @@ by name:
 
 | Tool | Explicit invocation |
 |---|---|
-| Claude Code | `/bootstrap-knowledge` |
-| Codex | `$bootstrap-knowledge`, or pick it from `/skills` |
+| Claude Code | `/bootstrap-knowledge`, `/knowledge-upkeep` |
+| Codex | `$bootstrap-knowledge`, `$knowledge-upkeep`, or pick from `/skills` |
 | Cursor | `/` in Agent chat, then select it; `Alt+Enter` keeps it on as a Custom Mode |
-| Hermes Agent | `/bootstrap-knowledge` |
+| Hermes Agent | `/bootstrap-knowledge`, `/knowledge-upkeep` |
 
-Run it **in the folder you want documented**. It surveys, shows you a proposed structure, asks the open
-questions once, and then writes the files. After that, call it again only to extend the hub — day to
-day, the entry points do the work.
+Run them **in the folder you want documented**. `bootstrap-knowledge` surveys, shows you a proposed
+structure, asks the open questions once, and then writes the files. Day to day you invoke nothing —
+the entry points do the work. Reach for `knowledge-upkeep` when the documentation has fallen behind,
+when a new topic needs adding, or when a folder full of existing docs was never wired to anything.
 
 ## Update
 
@@ -144,10 +150,11 @@ Then re-copy the skill directory if you installed by copy. With the Claude Code 
 **Supported**
 
 - Runs in Claude Code, OpenAI Codex, Cursor and Hermes Agent — each verified against that vendor's own
-  documentation. The skill declares only `name` and `description` and ships no scripts, MCP server or
-  hooks, so other `SKILL.md`-reading agents should load it unchanged; those paths are not verified.
+  documentation. Both skills declare only `name` and `description` and ship no scripts, MCP server or
+  hooks, so other `SKILL.md`-reading agents should load them unchanged; those paths are not verified.
 - Any local folder: code repository or business/work folder.
-- Extending an existing knowledge base in place, rather than creating a second one.
+- Updating, extending and re-verifying documentation that already exists — including documentation
+  these skills did not create, adopted in place rather than reorganized.
 - Entry points for Codex (`AGENTS.md`), Claude Code (`CLAUDE.md` with an `@AGENTS.md` import), Cursor
   (`.cursor/rules/*.mdc` + `AGENTS.md`), GitHub Copilot (`.github/copilot-instructions.md` + `AGENTS.md`),
   Gemini CLI (`GEMINI.md`, or `context.fileName` pointed at `AGENTS.md`).
@@ -161,18 +168,22 @@ Then re-copy the skill directory if you installed by copy. With the Claude Code 
 - No invented filenames: every entry point is checked against current vendor documentation, and anything
   unverified is reported as unverified rather than asserted.
 
-**Known gaps (0.1.0)**
+**Known gaps (0.2.0)**
 
-The skill asks its users to separate what they executed from what they only confirmed on paper. The
+The skills ask their users to separate what they executed from what they only confirmed on paper. The
 same standard applied to this release:
 
-- **Entry-point discovery is confirmed by configuration, not by execution.** Every filename and path
-  was read from the vendor's own documentation on 2026-11-27, but no run of Codex, Cursor, Copilot or
-  Gemini CLI was observed picking up a generated file.
+- **Installation is verified by execution; entry-point discovery is not.** The Claude Code plugin
+  path was run on 2026-11-27 — marketplace add, install, and a component inventory reporting the
+  skill and its references. Every entry-point filename and path was read from the vendor's own
+  documentation on the same day, but no run of Codex, Cursor, Copilot or Gemini CLI was observed
+  picking up a generated file.
 - **No end-to-end user run is recorded yet.** The workflow was exercised against synthetic folders
   during development, not against a real workspace by someone other than the author.
-- **Copilot and Gemini CLI are wiring targets only.** Whether this skill itself loads in those tools
-  was not checked — they appear in the second list at the top, not the first.
+- **Copilot and Gemini CLI are wiring targets only.** Whether these skills themselves load in those
+  tools was not checked — they appear in the second list at the top, not the first.
+- **The entry-point table is duplicated between the two skills.** They install independently, so
+  neither can reference the other's files. It has to be corrected in both places at once.
 - **Auto-discovery reaches only agents that read local folders.** A chat environment with no file
   access will not pick these files up, and the skill says so rather than implying otherwise.
 
@@ -183,9 +194,13 @@ the most useful thing you can send.
 
 ```
 .
-├── skills/bootstrap-knowledge/
-│   ├── SKILL.md            # the canonical skill — every tool reads this exact file
-│   └── references/         # loaded only when the relevant step needs them
+├── skills/
+│   ├── bootstrap-knowledge/   # build from nothing
+│   │   ├── SKILL.md           # the canonical skill — every tool reads this exact file
+│   │   └── references/        # loaded only when the relevant step needs them
+│   └── knowledge-upkeep/      # update, extend, adopt
+│       ├── SKILL.md
+│       └── references/
 ├── .claude-plugin/         # Claude Code plugin + marketplace manifests
 ├── .codex-plugin/          # Codex plugin manifest, for OpenAI directory submission
 ├── assets/                 # logo and composer icon
@@ -193,8 +208,13 @@ the most useful thing you can send.
 └── package.sh              # builds the submission ZIP into dist/
 ```
 
-`skills/bootstrap-knowledge/SKILL.md` is the single source. The Claude and Codex manifests both point at
-the same directory; nothing is duplicated between them.
+Each `SKILL.md` is a single source that every tool reads unchanged; the Claude and Codex manifests
+both point at `skills/` rather than carrying their own copies.
+
+The two skills install independently — someone may copy one directory and not the other — so neither
+can reference the other's `references/`. The per-tool entry-point table therefore appears in both, and
+a correction to one is wrong until it is made in both. That is the cost of the split, and it is noted
+at the top of each copy.
 
 ## Contributing
 

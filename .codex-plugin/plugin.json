@@ -1,7 +1,7 @@
 {
   "name": "bootstrap-knowledge",
-  "version": "0.1.0",
-  "description": "Survey the folder you have open and build or extend a small Markdown knowledge base in it, wired to the agent entry points your tools actually read (AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions) with one canonical source. Works for code repositories and for accounting, sales, HR, operations and research folders alike.",
+  "version": "0.2.0",
+  "description": "Two Agent Skills for a folder's working knowledge: build a small Markdown knowledge base where there is none, and keep an existing one current. Both wire the agent entry points your tools actually read (AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions) to one canonical source. Works for code repositories and for accounting, sales, HR, operations and research folders alike.",
   "author": {
     "name": "dove-kim",
     "url": "https://github.com/dove-kim"
@@ -10,23 +10,25 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Bootstrap Knowledge",
-    "shortDescription": "Build a Markdown knowledge hub",
-    "longDescription": "Bootstrap Knowledge surveys the folder you have open — a code repository or a business folder for accounting, sales, HR, operations or research — and builds a small Markdown knowledge base inside it. It starts read-only: it reads the existing README, AGENTS.md, CLAUDE.md and any current index, works out what the material is and which tasks repeat, and records what it could not read. It then asks the open questions once (hub name and location, readers, document language, scope, canonical sources, sensitivity, which tools should auto-discover it) and builds what you confirm.\n\nThe hub it writes answers one question: to do this work, what do I read first and which sources do I check? Source material stays where it is and is described, never copied — so changing figures, customer records and credentials never get duplicated into Markdown. Entry points are wired to the files each tool actually reads, verified against current vendor documentation, and every one of them is a thin pointer to a single canonical source instead of another copy of the rules. It finishes by verifying links, index coverage, canonical relationships and that nothing existing was disturbed, and reports which discovery it executed versus only confirmed by file layout.",
+    "shortDescription": "Build and maintain knowledge",
+    "longDescription": "Two skills that cover a folder's working knowledge from both ends.\n\nbootstrap-knowledge surveys the folder you have open — a code repository or a business folder for accounting, sales, HR, operations or research — and builds a small Markdown knowledge base inside it. It starts read-only: it reads the existing README, AGENTS.md, CLAUDE.md and any current index, works out what the material is and which tasks repeat, and records what it could not read. It then asks the open questions once (hub name and location, readers, document language, scope, canonical sources, sensitivity, which tools should auto-discover it) and builds what you confirm.\n\nknowledge-upkeep takes it from there, and works just as well on documentation these skills did not create — a docs directory, a handbook, a wiki export. It finds where the documents stopped matching the work, proposes a specific change list with the evidence for each item, and changes only what you agree to. It can also wire existing documentation to the entry points your tools read, which is often all a neglected docs folder needs.\n\nThe hub answers one question: to do this work, what do I read first and which sources do I check? Source material stays where it is and is described, never copied — so changing figures, customer records and credentials never get duplicated into Markdown. Every tool entry point is a thin pointer to a single canonical source instead of another copy of the rules, and that canonical file states the conditions under which an agent must report that a document has gone out of date, so the knowledge base says when it is stale instead of quietly becoming wrong.",
     "developerName": "dove-kim",
     "category": "productivity",
     "capabilities": [
       "Surveys a folder read-only and reports what it could not read",
-      "Extends an existing knowledge base instead of creating a second one",
       "Writes a task-oriented Markdown hub with a source guide and upkeep doc",
+      "Finds where existing documentation stopped matching the work",
+      "Adopts documentation it did not create, without reorganizing it",
       "Wires AGENTS.md, CLAUDE.md and other tool entry points to one canonical source",
+      "States when a document has gone stale instead of editing it silently",
       "Verifies links, canonical relationships and that existing files are unchanged"
     ],
     "websiteURL": "https://github.com/dove-kim/bootstrap-knowledge",
     "supportURL": "https://github.com/dove-kim/bootstrap-knowledge/issues",
     "defaultPrompt": [
       "Build a Markdown knowledge base in this folder",
-      "Set up AGENTS.md and a knowledge hub here",
-      "Extend this repo's existing docs into a knowledge base"
+      "Check whether the docs in this folder are still accurate",
+      "Wire this repo's existing docs to AGENTS.md and CLAUDE.md"
     ],
     "brandColor": "#2F6F4F",
     "brandColorDark": "#7FC9A3",
