@@ -48,13 +48,29 @@ In this order. The early ones find real problems without judgment calls.
 
 ## What is not drift
 
-Do not report these as findings:
+**The list itself is in `SKILL.md`, at step 2**, because that is where classification happens and a
+rule you read an hour earlier does not stop you writing the item down. This section is the reasoning
+behind it; the list there is canonical.
 
-- A naming or layout choice you would have made differently.
-- A short document. Brevity is not incompleteness.
-- An English document in a Korean workspace, or the reverse, if that was the choice made.
-- A document describing something that genuinely has not changed.
-- A missing topic nobody works on.
+Why these are hard to drop, in order of how often they slip through:
+
+- **A missing topic nobody works on.** The most frequent false finding, because the gap is real —
+  the document genuinely is not there. What is absent is the work. A folder named after a project
+  that was abandoned, a company nobody applied to again, a process replaced two years ago: writing
+  documentation for those is work nobody will read and nobody will maintain. Before listing a gap,
+  find the material showing the work still happens.
+- **Content worth gathering into one place.** It reads like an improvement and often is — but it is
+  a reorganization, not drift, and it has its own approval. The giveaway: nothing is wrong, you
+  would just arrange it differently.
+- **A naming or layout choice you would have made differently.** You are checking someone else's
+  documentation against the work, not against your preferences.
+- **A short document.** Brevity is not incompleteness. A document that says what it needs to is done.
+- **A language choice.** One document in another language is a decision until someone says otherwise.
+- **Something that genuinely has not changed.** A document that was right and still is produces no
+  finding. A review that returns nothing is a valid outcome and worth reporting as one.
+
+A list padded with these is worse than a short list. The user has to read and reject each one, and
+the real findings get less attention for it.
 
 ## What to record as unchecked
 
