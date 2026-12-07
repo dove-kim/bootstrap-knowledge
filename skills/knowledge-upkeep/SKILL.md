@@ -55,11 +55,34 @@ Show what you found as a list of specific changes, each with the evidence for it
 
 - **Wrong** — the document contradicts the material. Say which material.
 - **Stale** — probably outdated, not confirmed. Say what you would need to check.
-- **Missing** — work that is done here and documented nowhere.
+- **Missing** — work that is done here and documented nowhere. Name the material that shows the work
+  happens: the files it produces, the commits that touch it, the records it leaves. Without that
+  evidence it is not a finding, however reasonable the document would be to have.
 - **Unchecked** — you could not verify it. Not a change, but the user should see it.
 
 Keep conclusions out of it where you have no evidence. "This looks old" is not a finding; "the path
 in `release.md` line 12 does not exist" is.
+
+### What is not a finding
+
+Classify, then check each item against this list and drop what matches. These are the things that
+look like findings and are not:
+
+- A naming or layout choice you would have made differently.
+- A short document. Brevity is not incompleteness.
+- A document written in one language in a workspace that mostly uses another, where that was the
+  choice made.
+- A document describing something that genuinely has not changed.
+- A missing topic nobody works on.
+- Content that already exists in two or three places and would read better gathered into one. That
+  is a reorganization, which this skill does not do — raise it separately if it is worth raising.
+
+**The strongest test is your own recommendation.** If, writing out the options for an item, the
+first one you would put forward is *"better not to do this"*, then it was never a finding. Drop it
+instead of listing it and arguing against it. Asking the user to decline something you already know
+they should decline spends their attention and makes the list look longer than it is.
+
+`references/drift.md` has the reasoning and the worked cases.
 
 Ask only what the list cannot settle: whether a missing topic is worth writing, which side is right
 when the document and the material disagree, and whether a stale document should be corrected, kept
@@ -99,6 +122,9 @@ verified per-tool filenames and the thin-pointer templates.
 - Every document is reachable from the index; every index entry exists.
 - No rule now stated in two places, and no reference cycle introduced.
 - No secrets, personal data, or copied source values.
+- Nothing was built that step 2 should have dropped — in particular, no document created for work
+  the material never showed happening, and no item the user had to decline because you argued
+  against it yourself.
 - Nothing changed outside the agreed list — `git status --short` and `git diff --stat` in a Git
   workspace, recorded modification times elsewhere.
 - Entry points sit at their documented filenames and point at the canonical source.
