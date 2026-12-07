@@ -34,6 +34,8 @@ The Content and Structure items below check, after the fact, the writing convent
 - [ ] Existing files are unchanged, except the entry points you were approved to extend.
 - [ ] Existing entry-point content was appended to, not rewritten.
 - [ ] Nothing was moved, renamed, or deleted.
+- [ ] No working file of yours was written inside the workspace at any point, including one you
+      created and deleted again during the survey.
 - [ ] Every change you are about to report is one the user approved. A change appearing for the
       first time in the report means they are reading about it instead of having chosen it.
 
@@ -68,6 +70,7 @@ The response differs by kind. Do not treat every failure as something to quietly
 | Secrets, personal data, or copied source values | Remove immediately, then report what it was, where it came from, and that it was removed. |
 | Absolute personal paths | Replace with a relative path, or with an access route if the material is outside the folder. |
 | **An existing file changed that you did not intend to change** | **Stop. Tell the user what changed and show the difference. Do not revert it yourself** — an unrequested revert is a second unrequested change, and your copy of "before" may be wrong. |
+| A working file of yours was written inside the workspace | Report it, even if you already deleted it. Say what it was, where, and when it existed. Deleting it does not undo the write, and the user is the one who gets to decide whether it mattered. |
 | A change you made deliberately is not on the approved list | Report it apart from the rest: what you changed, that it was not approved, and that it can be reverted. Do not list it among the approved changes as though it had been. |
 | An entry point is at a filename you could not verify | Remove the file and report it as unverified. A file that looks wired but is not is worse than none. |
 | The update conditions are vague, or fire on every task | Rewrite them as specific cases, each naming the file that goes stale. An instruction that always applies is read as none. |
@@ -88,6 +91,9 @@ When the document count justifies a script, keep it read-only: it parses Markdow
 them relative to the containing file, and reports the ones that do not exist, plus any document not
 referenced from an index. It must not modify files, reach the network, or print file contents — report
 paths and counts only. Do not force automation onto a small workspace.
+
+The script and anything it writes live outside the workspace. A checker that leaves its own output
+in the folder it is checking has changed what it was meant to measure.
 
 ## Reporting what was verified
 
