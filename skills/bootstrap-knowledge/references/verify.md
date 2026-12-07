@@ -34,6 +34,8 @@ The Content and Structure items below check, after the fact, the writing convent
 - [ ] Existing files are unchanged, except the entry points you were approved to extend.
 - [ ] Existing entry-point content was appended to, not rewritten.
 - [ ] Nothing was moved, renamed, or deleted.
+- [ ] Every change you are about to report is one the user approved. A change appearing for the
+      first time in the report means they are reading about it instead of having chosen it.
 
 **Entry points**
 - [ ] Each file is at the documented path, under the documented name.
@@ -66,6 +68,7 @@ The response differs by kind. Do not treat every failure as something to quietly
 | Secrets, personal data, or copied source values | Remove immediately, then report what it was, where it came from, and that it was removed. |
 | Absolute personal paths | Replace with a relative path, or with an access route if the material is outside the folder. |
 | **An existing file changed that you did not intend to change** | **Stop. Tell the user what changed and show the difference. Do not revert it yourself** — an unrequested revert is a second unrequested change, and your copy of "before" may be wrong. |
+| A change you made deliberately is not on the approved list | Report it apart from the rest: what you changed, that it was not approved, and that it can be reverted. Do not list it among the approved changes as though it had been. |
 | An entry point is at a filename you could not verify | Remove the file and report it as unverified. A file that looks wired but is not is worse than none. |
 | The update conditions are vague, or fire on every task | Rewrite them as specific cases, each naming the file that goes stale. An instruction that always applies is read as none. |
 | The update conditions let an agent edit documentation without asking | Add the threshold back. Self-maintenance is a duty to notice and report; silent edits are the unrequested changes this checklist exists to catch. |

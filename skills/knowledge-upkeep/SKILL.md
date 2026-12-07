@@ -88,6 +88,10 @@ Ask only what the list cannot settle: whether a missing topic is worth writing, 
 when the document and the material disagree, and whether a stale document should be corrected, kept
 as history, or retired. Change nothing until the user answers.
 
+**What the user approves is the whole scope of this run.** Not a direction, not a starting point —
+the list itself. Anything you told them was already fine stays untouched, even when you later see it
+could be better. Adding an item needs a new answer from them, and the only way to get one is to ask.
+
 ## Step 3 — Make the changes
 
 - Edit the canonical document. Never add a second copy of a rule to fix a stale one.
@@ -98,8 +102,26 @@ as history, or retired. Change nothing until the user answers.
 - Separate current rules from history. Retiring content means marking it as past, not deleting the
   record that it was once true.
 - Leave conflicts recorded with both sides and their evidence. Do not resolve one by fiat.
-- Touch nothing outside the agreed list. If you find something new mid-change, add it to the list
-  and raise it — do not fold it in silently.
+
+### When you find something the list does not cover
+
+You will. Editing a document shows you the rest of it, and some of the rest is wrong too.
+
+**Stop at the edge of the agreed item and say so.** Name what you found, where, and what you would
+change — then wait. Finish the rest of the agreed list while the user decides, or wait if the two
+overlap. The one thing you may not do is fix it and mention it afterwards.
+
+That last move is the one to watch for, because it does not feel like a violation. The fix is small,
+you are already in the file, it is plainly correct, and you intend to report it. But the user
+approved a list they had read, and a change that was not on it is a change they never agreed to —
+a correct edit nobody asked for is still an edit nobody asked for. Reporting it afterwards tells
+them what happened; it does not turn it into something they chose.
+
+The trap tightens when you told them an item was already fine. Having said *"that one is already
+correct"* and then changed it is the sharpest version of this failure: they had explicit grounds to
+believe that file was out of scope.
+
+A correction so small it needs no approval still needs to be named before it is made, not after.
 
 ## Step 4 — Wire or repair the entry points
 
@@ -128,6 +150,12 @@ verified per-tool filenames and the thin-pointer templates.
 - Nothing changed outside the agreed list — `git status --short` and `git diff --stat` in a Git
   workspace, recorded modification times elsewhere.
 - Entry points sit at their documented filenames and point at the canonical source.
+
+Then check the report against the approval, line by line: **every change you are about to report is
+one the user approved, and every file you touched belongs to an approved item.** A change that
+appears for the first time in your report is the failure this check exists to catch — it means the
+user is reading about it instead of having chosen it. Say so plainly rather than listing it among
+the rest: what you changed, that it was not on the list, and that they can have it reverted.
 
 If an existing file changed that you did not intend to change: stop, show the difference, and let the
 user decide. Do not revert it yourself — an unrequested revert is a second unrequested change.
