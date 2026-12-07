@@ -81,7 +81,14 @@ After any fix, re-run the affected checks. A fix that breaks a link elsewhere is
 ## Checking non-disturbance
 
 In a Git workspace, `git status --short` and `git diff --stat` show exactly what changed. Outside Git,
-compare the modification times you recorded during the survey against the current ones.
+compare the modification times you recorded at step 1 against the current ones.
+
+**If you did not record a baseline, you cannot check this.** Say that, rather than reporting
+non-disturbance as confirmed. "I believe I changed nothing else" is a recollection, and this is the
+one claim in the report where the user has no way to catch you being wrong — a file quietly altered
+in a folder nobody versions may go unnoticed for months. Report it as unverified, say the baseline
+was not taken, and say what would have made it checkable. Do not take the baseline now: the current
+state already includes whatever you did.
 
 ## Read-only link check
 
@@ -104,6 +111,9 @@ Separate these clearly, and never blur them:
 | Executed | You ran the tool in the folder and observed the behavior |
 | Confirmed by configuration | The file matches the documented name and path, but the tool was not run |
 | Unverified | Not checked, or the documentation did not settle it |
+
+Non-disturbance belongs to the first row only when you compared something: a clean Git tree, or the
+baseline from step 1. Asserted from memory, it belongs in the third.
 
 Also report what you could not read and what you did not look at. Do not start other agents or perform
 real business operations to prove discovery works.

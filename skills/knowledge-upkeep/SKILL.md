@@ -42,14 +42,19 @@ Read what the documents claim, check those claims against the material, and chan
 
 1. Locate the documentation: the hub or `docs/` directory, its index, and any `AGENTS.md`,
    `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `GEMINI.md` already present.
-2. Read the index first. It tells you what the set claims to cover, and what it has stopped covering.
-3. Find the review dates. A document with no as-of date is the weakest evidence in the folder.
-4. Check the claims that are cheap to check: paths that no longer exist, links that do not resolve,
+2. **Take a baseline you can check against later.** In a Git workspace, the repository is one —
+   note whether the tree is clean before you start. Everywhere else, record the paths and
+   modification times of the documentation and anything you may touch, and keep that record outside
+   the folder. Step 5 promises the user that nothing changed outside the agreed list; this is what
+   makes that promise checkable, and most work folders are not under version control.
+3. Read the index first. It tells you what the set claims to cover, and what it has stopped covering.
+4. Find the review dates. A document with no as-of date is the weakest evidence in the folder.
+5. Check the claims that are cheap to check: paths that no longer exist, links that do not resolve,
    documents missing from the index, index entries with no document, source-guide entries whose
    material has moved or changed format.
-5. Check what the workspace says happened since. In a Git repository, the commit history since the
+6. Check what the workspace says happened since. In a Git repository, the commit history since the
    last review date shows which areas moved; elsewhere, modification dates do.
-6. Record what you could not check, and why.
+7. Record what you could not check, and why.
 
 `references/drift.md` has how to scope this and the signals that find stale content fastest.
 
@@ -152,7 +157,9 @@ verified per-tool filenames and the thin-pointer templates.
   the material never showed happening, and no item the user had to decline because you argued
   against it yourself.
 - Nothing changed outside the agreed list — `git status --short` and `git diff --stat` in a Git
-  workspace, recorded modification times elsewhere.
+  workspace, the step 1 baseline elsewhere. With no baseline this check cannot be run: report
+  non-disturbance as unverified and say the baseline was not taken, rather than asserting it from
+  memory.
 - No working file of yours was written inside the folder at any point, including one you created
   and deleted again during step 1.
 - Entry points sit at their documented filenames and point at the canonical source.
