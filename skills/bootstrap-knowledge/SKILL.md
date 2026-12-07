@@ -105,7 +105,14 @@ The items to settle, inferred or asked:
 - Which tools should auto-discover the knowledge base (Codex, Claude Code, Cursor, Copilot, …).
 - Locale details the work needs: country, timezone, currency, date format.
 
-Create nothing until the user answers. Once the scope is settled, build it — do not ask again.
+Create nothing until the user answers. Once the scope is settled, build it — do not ask the settled
+questions again.
+
+That is not a licence to widen the work. The new documents are yours to write; **anything that
+already existed in this folder is not.** Touching an existing file the user did not approve you to
+touch — even to fix something plainly wrong in it — is a separate change needing its own answer.
+Name it and wait. A correct edit nobody asked for is still an edit nobody asked for, and saying so
+in the final report tells them what happened rather than letting them choose.
 
 ## Step 3 — Write a minimal structure
 
