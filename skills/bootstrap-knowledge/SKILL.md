@@ -75,14 +75,19 @@ rule, the filename convention, and how to search, instead of listing every file 
 Goal: know what this folder is for, what work repeats in it, and what guidance already exists.
 
 1. Establish the current path and the top-level layout. Go deep only where it pays.
-2. Read, if present, in this order: `README.md`, `AGENTS.md`, `CLAUDE.md`, other tool guidance files
+2. **Take a baseline you can check against later.** In a Git workspace, the repository is one —
+   note whether the tree is clean before you start. Everywhere else, record the paths and
+   modification times of the area you are about to work in, and keep that record outside the
+   workspace. Without it there is no way to show afterwards that you changed nothing you should not
+   have, and most work folders — accounting, sales, HR — are not under version control.
+3. Read, if present, in this order: `README.md`, `AGENTS.md`, `CLAUDE.md`, other tool guidance files
    (`.cursor/rules/`, `.github/copilot-instructions.md`, `GEMINI.md`), then any existing index, handbook,
    or onboarding document.
-3. Classify the material: what kinds of files, which recurring tasks, what naming and foldering
+4. Classify the material: what kinds of files, which recurring tasks, what naming and foldering
    conventions are already in use.
-4. Open a handful of representative files only — enough to confirm the conventions you inferred.
-5. Record what you could **not** read (binary, locked, encrypted, out of scope) and what you did not look at.
-6. If a knowledge base already exists, stop and say so — that is `knowledge-upkeep`'s job. Where it
+5. Open a handful of representative files only — enough to confirm the conventions you inferred.
+6. Record what you could **not** read (binary, locked, encrypted, out of scope) and what you did not look at.
+7. If a knowledge base already exists, stop and say so — that is `knowledge-upkeep`'s job. Where it
    is not installed, plan to extend what exists in place. Never create a second hub beside the first.
 
 `references/survey.md` has the per-domain signals to look for and a file-triage order.
