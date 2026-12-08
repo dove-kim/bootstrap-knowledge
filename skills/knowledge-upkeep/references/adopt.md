@@ -24,6 +24,9 @@ structure.
   points. A pointer into an unindexed pile sends the next agent nowhere useful.
 - **Documentation outside the folder** — a hosted wiki, a shared drive — cannot be linked by relative
   path. Record the access route in the canonical file instead, and say it is outside.
+- **Documentation under one tool's private path** — `.claude/`, `.cursor/`, `.codex/` — is reached
+  by adding a root entry point that points into it, not by moving it out. The pointer is this
+  skill's work; the move is a reorganization to propose, with the two costs step 4 lists.
 
 ## Per-tool filenames
 
@@ -33,7 +36,7 @@ One canonical file holding the shared instructions. Everything else is a thin po
 | Tool | File it reads | Notes |
 |---|---|---|
 | Codex | `AGENTS.md` | `AGENTS.override.md` wins if present. One file per directory level, concatenated root-first, closer files override. Truncated past `project_doc_max_bytes`, default **32 KiB**. |
-| Claude Code | `CLAUDE.md` | All discovered files are concatenated, not overridden. `@path` imports, max four hops. **Does not reliably read `AGENTS.md`** — see below. |
+| Claude Code | `CLAUDE.md` | All discovered files are concatenated, not overridden. `@path` imports, max four hops. Everything under `.claude/rules/` loads too, every session. **Does not reliably read `AGENTS.md`** — see below. |
 | Cursor | `.cursor/rules/*.mdc` | The `.mdc` extension is required; a `.md` there is ignored. Frontmatter `description`, `globs`, `alwaysApply`. Also reads root and nested `AGENTS.md`. |
 | GitHub Copilot | `.github/copilot-instructions.md` | Also reads `AGENTS.md` anywhere in the repository, nearest first. Path-scoped: `.github/instructions/NAME.instructions.md` with an `applyTo` glob. |
 | Gemini CLI | `GEMINI.md` | Or point `context.fileName` in `settings.json` at `AGENTS.md`. That is a change to the user's configuration — propose it, do not write it. |
