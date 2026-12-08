@@ -134,15 +134,42 @@ A correction so small it needs no approval still needs to be named before it is 
 
 ## Step 4 — Wire or repair the entry points
 
-Only if they are missing, or they restate rules instead of pointing at them.
+An entry point that exists is not thereby finished. Ask three things, and do this step if the answer
+to any of them is no.
 
-The goal is one canonical file with the shared instructions, and a thin pointer at every other tool
-entry point. If documentation exists but nothing is wired, this is the step that makes it reachable
-by the tools the user actually runs.
+1. **Is there one?** A canonical file holding the shared instructions, with a thin pointer at every
+   other tool entry point rather than a second copy of the rules.
+2. **Does it say when a document goes out of date?** The cases that oblige an agent to report a
+   stale document, what does not, and that it reports rather than silently edits. Documentation
+   with no such list goes stale again on the schedule it just did — and an update that cleans up
+   drift without adding this has bought a few months, not a fix.
+3. **Can the user's other tools reach it?** Shared rules kept only under one tool's private path —
+   `.claude/`, `.cursor/`, `.codex/` — are invisible to every other tool, and to people browsing
+   the repository on the web, where a dotted folder does not show. One canonical source that only
+   one tool can read is not one canonical source.
 
-Check also that the canonical file states **when a document goes out of date** — the cases that
-oblige an agent to report a stale document, what does not, and that it reports rather than silently
-edits. Documentation with no such list goes stale again on the same schedule it just did.
+### Reaching other tools goes as far as a pointer
+
+For the third question, what you do is **add one file**: a canonical entry point at the root that
+points at the documentation where it already sits. Creating a file is this step's work.
+
+**Moving the documentation is not.** That is a reorganization, which this skill does not do — it
+gets proposed with its cost and the user decides. Say both of these when you propose it, or the
+proposal is misleading:
+
+- **If they only run the one tool, this buys them nothing today.** A second entry point is cost
+  without benefit until a second tool reads it. Said plainly, this is an offer; left out, it is the
+  layout preference `references/drift.md` tells you not to raise.
+- **Taking documents out of a tool's auto-loading path changes when they load, not just where they
+  live.** Claude Code reads everything under `.claude/rules/` into every session; documents moved
+  to an ordinary folder are read when something follows a link to them. Sessions get cheaper and
+  the guarantee gets weaker. In a workspace with rules that cause damage when unread, that is the
+  whole decision. "The content does not change, only the location" is wrong, and is the sentence to
+  avoid.
+
+Prefer links over inlining. Pasting the documents into one canonical file hits Codex's
+`project_doc_max_bytes`, 32 KiB by default, and truncation is silent. If the documents together
+approach that, say so.
 
 `references/adopt.md` covers wiring a documentation system this skill did not create, including the
 verified per-tool filenames and the thin-pointer templates.
@@ -162,7 +189,8 @@ verified per-tool filenames and the thin-pointer templates.
   memory.
 - No working file of yours was written inside the folder at any point, including one you created
   and deleted again during step 1.
-- Entry points sit at their documented filenames and point at the canonical source.
+- Entry points sit at their documented filenames and point at the canonical source, the canonical
+  file says when a document goes out of date, and the tools the user runs can all reach it.
 
 Then check the report against the approval, line by line: **every change you are about to report is
 one the user approved, and every file you touched belongs to an approved item.** A change that

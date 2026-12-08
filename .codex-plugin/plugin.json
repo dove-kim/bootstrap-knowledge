@@ -1,6 +1,6 @@
 {
   "name": "bootstrap-knowledge",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Two Agent Skills for a folder's working knowledge: build a small Markdown knowledge base where there is none, and keep an existing one current. Both wire the agent entry points your tools actually read (AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions) to one canonical source. Works for code repositories and for accounting, sales, HR, operations and research folders alike.",
   "author": {
     "name": "dove-kim",
