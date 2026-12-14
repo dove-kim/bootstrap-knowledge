@@ -10,9 +10,15 @@ Read during step 4, and again at step 5 for the update-conditions table in the `
 Every filename below is taken from the vendor's own documentation, with the page
 cited. Re-check before relying on a rule: these change often.
 
-> Verified against the linked pages on **2026-11-27**. **If more than three months have passed, re-read
-> the page for each tool you are about to write a file for, before you write it.** Anything marked
-> *unverified* below was not confirmed against a vendor page — do not state it as fact.
+> Verified against the linked pages on **2026-11-27**; the addresses were re-checked on
+> **2026-12-10**, and four of the five had moved. This table is orientation, not the authority.
+>
+> **Open the vendor's page for each tool you are about to write a file for, before you write it.**
+> No re-check interval would have caught this — the addresses went stale in two weeks. If you land
+> on an address different from the one printed here, the vendor reorganized its documentation:
+> correct it in **both** copies of this table before you rely on the row.
+>
+> Anything marked *unverified* below was not confirmed against a vendor page — do not state it as fact.
 
 This file covers where a tool looks for **project instructions**. Where the tools look for *skills* is a
 separate question, answered by the project's install documentation, not needed here.
@@ -45,7 +51,7 @@ Recommended canonical layout:
   reason to keep it a pointer rather than a manual.
 - Discovery happens once per run; restart Codex if instructions look stale.
 
-Source: <https://developers.openai.com/codex/agent-configuration/agents-md>
+Source: <https://learn.chatgpt.com/docs/agent-configuration/agents-md>
 
 ## Claude Code (Anthropic)
 
@@ -85,7 +91,7 @@ Team Rules → Project Rules → User Rules.
 
 Cursor also supports `AGENTS.md` in the project root and in subdirectories; nested files are combined
 with parent directories, with more specific instructions taking precedence.
-Source: <https://cursor.com/docs/context/rules>
+Source: <https://docs.grok.com/build/agents-window/rules>
 
 A pointer rule (`.cursor/rules/000-knowledge.mdc`):
 
@@ -106,7 +112,7 @@ Read `AGENTS.md` at the repository root before working. It is the canonical shar
 - Copilot also reads `AGENTS.md` files stored anywhere in the repository; the nearest one in the
   directory tree takes precedence. The docs additionally mention a single root `CLAUDE.md` or `GEMINI.md`.
 
-Source: <https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions>
+Source: <https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions>
 
 ## Gemini CLI
 
@@ -128,7 +134,7 @@ That setting is a change to the user's configuration — propose it and get appr
 it yourself. Without it, add a `GEMINI.md` that points at `AGENTS.md`; Gemini has no documented import
 syntax, so keep the pointer to a sentence or two rather than duplicating rules.
 
-Source: <https://www.geminicli.com/docs/cli/gemini-md>
+Source: <https://geminicli.com/docs/cli/gemini-md/>
 
 > The Gemini CLI documentation states that Gemini CLI was replaced by Antigravity CLI for unpaid and
 > Google One users on 2026-06-18, with the CLI maintained for enterprise Code Assist workflows. Confirm

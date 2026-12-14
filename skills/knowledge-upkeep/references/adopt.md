@@ -3,8 +3,13 @@
 Read during step 4. Covers wiring tool entry points onto documentation that already exists —
 including documentation this skill's family did not create.
 
-> Verified against the linked pages on **2026-11-27**. **If more than three months have passed,
-> re-read the page for each tool you are about to write a file for, before you write it.**
+> Verified against the linked pages on **2026-11-27**; the addresses were re-checked on
+> **2026-12-10**, and four of the five had moved. This table is orientation, not the authority.
+>
+> **Open the vendor's page for each tool you are about to write a file for, before you write it.**
+> No re-check interval would have caught this — the addresses went stale in two weeks. If you land
+> on an address different from the one printed here, correct it in **both** copies of this table
+> before you rely on the row.
 >
 > This table also exists in `bootstrap-knowledge/references/entrypoints.md`. The two are maintained
 > together; a correction to one is wrong until it is made in both.
@@ -41,10 +46,10 @@ One canonical file holding the shared instructions. Everything else is a thin po
 | GitHub Copilot | `.github/copilot-instructions.md` | Also reads `AGENTS.md` anywhere in the repository, nearest first. Path-scoped: `.github/instructions/NAME.instructions.md` with an `applyTo` glob. |
 | Gemini CLI | `GEMINI.md` | Or point `context.fileName` in `settings.json` at `AGENTS.md`. That is a change to the user's configuration — propose it, do not write it. |
 
-Sources: <https://developers.openai.com/codex/agent-configuration/agents-md> ·
-<https://code.claude.com/docs/en/memory> · <https://cursor.com/docs/context/rules> ·
-<https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions> ·
-<https://www.geminicli.com/docs/cli/gemini-md>
+Sources: <https://learn.chatgpt.com/docs/agent-configuration/agents-md> ·
+<https://code.claude.com/docs/en/memory> · <https://docs.grok.com/build/agents-window/rules> ·
+<https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions> ·
+<https://geminicli.com/docs/cli/gemini-md/>
 
 **Claude Code and `AGENTS.md`.** The docs state that Claude reads `AGENTS.md` only when there is no
 `CLAUDE.md` in the working directory or above it. So write a `CLAUDE.md` that imports it:
