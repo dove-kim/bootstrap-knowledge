@@ -1,6 +1,6 @@
 ---
 name: knowledge-upkeep
-description: Update, extend, or re-verify documentation that already exists in the folder the user has open — a knowledge base, a docs directory, a handbook, a wiki export. Use when documents have drifted from what the work actually does, when a new topic needs adding to an existing hub, when stale content needs re-checking, or when existing documentation should be wired to agent entry points (AGENTS.md, CLAUDE.md) and given the conditions that keep it current. Use bootstrap-knowledge instead when the folder has no documentation yet.
+description: Check whether documentation in the folder the user has open still matches the work, and update what has drifted — a knowledge base, a docs directory, a handbook, a wiki export. Use when the user asks to check, review, audit, inspect, or re-verify documents against the code or material they describe; asks whether the docs are still accurate or current; wants a new topic added to an existing hub; or wants existing documentation wired to agent entry points (AGENTS.md, CLAUDE.md) with the conditions that keep it current. The work starts read-only and proposes a change list before editing anything, so a request to check is enough to invoke it. Use bootstrap-knowledge instead when the folder has no documentation yet.
 ---
 
 # Keep a knowledge base current

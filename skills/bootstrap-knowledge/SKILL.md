@@ -1,6 +1,6 @@
 ---
 name: bootstrap-knowledge
-description: Survey the folder the user has open and build a small Markdown knowledge base in it from nothing, with agent entry points (AGENTS.md, CLAUDE.md, and other tool-recognized files) that point back to one canonical source. Use when the user asks to organize a workspace's knowledge, create a context/docs/knowledge hub, write onboarding or handover notes, make a repo or business folder agent-readable, or set up AGENTS.md / CLAUDE.md. Works for code repositories and for non-code work folders (accounting, sales, HR, operations, research) alike. Use knowledge-upkeep instead when the folder already has documentation to update, extend, or wire up.
+description: Survey the folder the user has open and build a small Markdown knowledge base in it from nothing, with agent entry points (AGENTS.md, CLAUDE.md, and other tool-recognized files) that point back to one canonical source. Use when the user asks to organize a workspace's knowledge, create a context/docs/knowledge hub, write onboarding or handover notes, make a repo or business folder agent-readable, or set up AGENTS.md / CLAUDE.md. Works for code repositories and for non-code work folders (accounting, sales, HR, operations, research) alike. Use knowledge-upkeep instead when the folder already has documentation to check, update, extend, or wire up.
 ---
 
 # Bootstrap a knowledge base
