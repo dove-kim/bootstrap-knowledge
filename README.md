@@ -120,9 +120,7 @@ Cloud Agent caveat are in [docs/install.md](docs/install.md).
 
 ## Use
 
-Every supported tool can pick the skill up from the task itself — "build a knowledge base in this
-folder", "set up AGENTS.md here", "organize this folder so agents can find things". You can also call it
-by name:
+**Call them by name.** That is the only invocation path this project has verified:
 
 | Tool | Explicit invocation |
 |---|---|
@@ -130,6 +128,11 @@ by name:
 | Codex | `$bootstrap-knowledge`, `$knowledge-upkeep`, or pick from `/skills` |
 | Cursor | `/` in Agent chat, then select it; `Alt+Enter` keeps it on as a Custom Mode |
 | Hermes Agent | `/bootstrap-knowledge`, `/knowledge-upkeep` |
+
+Describing the task instead — "build a knowledge base in this folder", "check whether these docs are
+still accurate" — sometimes works, but **do not rely on it.** On Claude Code both skills were observed
+sitting visible in the session's own skill list while the model answered the request its own way and
+never called them. See [Known gaps](#known-gaps).
 
 Run them **in the folder you want documented**. `bootstrap-knowledge` surveys, shows you a proposed
 structure, asks the open questions once, and then writes the files. Day to day you invoke nothing —
@@ -168,18 +171,25 @@ Then re-copy the skill directory if you installed by copy. With the Claude Code 
 - No invented filenames: every entry point is checked against current vendor documentation, and anything
   unverified is reported as unverified rather than asserted.
 
-**Known gaps (0.2.0)**
+## Known gaps
 
 The skills ask their users to separate what they executed from what they only confirmed on paper. The
 same standard applied to this release:
 
+- **Describing the task often does not start the skill.** Observed four times in a row on Claude
+  Code — two repositories, two languages — with both skills listed in the session's own skill
+  inventory and summarized there in words matching the request. The model answered the request its
+  own way instead. These are methodology skills, not capability skills: a model cannot read a PDF
+  unaided so it reaches for a tool, but it can approximate "check the docs against the code", so it
+  does. Call the skill by name. See [docs/install.md](docs/install.md).
 - **Installation is verified by execution; entry-point discovery is not.** The Claude Code plugin
   path was run on 2026-11-27 — marketplace add, install, and a component inventory reporting the
   skill and its references. Every entry-point filename and path was read from the vendor's own
   documentation on the same day, but no run of Codex, Cursor, Copilot or Gemini CLI was observed
   picking up a generated file.
-- **No end-to-end user run is recorded yet.** The workflow was exercised against synthetic folders
-  during development, not against a real workspace by someone other than the author.
+- **End-to-end runs are recorded, but only by the author.** `knowledge-upkeep` has been run against
+  a real multi-module repository and its output checked against the code. No run by anyone else is
+  recorded, and `bootstrap-knowledge` has not been exercised end to end on a real workspace.
 - **Copilot and Gemini CLI are wiring targets only.** Whether these skills themselves load in those
   tools was not checked — they appear in the second list at the top, not the first.
 - **The entry-point table is duplicated between the two skills.** They install independently, so

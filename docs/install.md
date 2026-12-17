@@ -148,13 +148,29 @@ each is a plain procedure document with no tool-specific calls.
 
 ## Verifying the install
 
-In a folder with no documentation, ask the agent to "build a Markdown knowledge base in this folder".
-`bootstrap-knowledge` should begin by surveying the folder read-only and should not write anything
-before asking you to confirm the structure.
+**Invoke by name.** Describing the task is not a reliable test — see the next section.
 
-In a folder that already has docs, ask "check whether the docs in this folder are still accurate".
-`knowledge-upkeep` should come back with a list of specific changes and the evidence for each, and
-again write nothing until you agree to them.
+In a folder with no documentation, run `bootstrap-knowledge`. It should begin by surveying the folder
+read-only and should not write anything before asking you to confirm the structure.
+
+In a folder that already has docs, run `knowledge-upkeep`. It should come back with a list of specific
+changes and the evidence for each, and again write nothing until you agree to them.
 
 If either starts writing immediately, the skill was not loaded and the model is improvising. If the
 wrong one of the two runs, their descriptions are not separating cleanly — that is worth an issue.
+
+## Describing the task may not start the skill
+
+Asking in plain language — *"check whether the docs in this folder are still accurate"* — often does
+not invoke either skill, even on a correct install. On Claude Code this was observed four times in a
+row: in two different repositories, in English and in Korean, with both skills present in the session's
+own skill inventory at the time and summarized there in words matching the request.
+
+The likely reason is that these are methodology skills rather than capability skills. A model cannot
+read a PDF without a tool, so it reaches for one. It can approximate *"check the docs against the
+code"* unaided — so it does, and never consults the skill. What it skips is the part that matters:
+the baseline, the one approval gate, the evidence classification, and the separation of what it could
+not verify.
+
+Call the skill by name. If you want it to apply without being asked each time, the entry points it
+writes are the mechanism — they load with every session whether or not the skill does.
