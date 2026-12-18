@@ -130,9 +130,11 @@ Cloud Agent caveat are in [docs/install.md](docs/install.md).
 | Hermes Agent | `/bootstrap-knowledge`, `/knowledge-upkeep` |
 
 Describing the task instead — "build a knowledge base in this folder", "check whether these docs are
-still accurate" — sometimes works, but **do not rely on it.** On Claude Code both skills were observed
-sitting visible in the session's own skill list while the model answered the request its own way and
-never called them. See [Known gaps](#known-gaps).
+still accurate" — also starts them on Claude Code, verified on 2026-12-17 for both skills. It did not
+before 0.3.2: the descriptions listed what each skill does, and the model read that, concluded it could
+do the same, and answered the request its own way while both skills sat visible in its skill list. The
+descriptions now lead with what an agent gets wrong without the skill, which is what changed. On Codex,
+Cursor and Hermes this has not been tested — call by name there.
 
 Run them **in the folder you want documented**. `bootstrap-knowledge` surveys, shows you a proposed
 structure, asks the open questions once, and then writes the files. Day to day you invoke nothing —
@@ -176,12 +178,9 @@ Then re-copy the skill directory if you installed by copy. With the Claude Code 
 The skills ask their users to separate what they executed from what they only confirmed on paper. The
 same standard applied to this release:
 
-- **Describing the task often does not start the skill.** Observed four times in a row on Claude
-  Code — two repositories, two languages — with both skills listed in the session's own skill
-  inventory and summarized there in words matching the request. The model answered the request its
-  own way instead. These are methodology skills, not capability skills: a model cannot read a PDF
-  unaided so it reaches for a tool, but it can approximate "check the docs against the code", so it
-  does. Call the skill by name. See [docs/install.md](docs/install.md).
+- **Invocation from a plain description is verified on Claude Code only.** Both skills were started
+  that way on 2026-12-17. Codex, Cursor and Hermes were not tested — call by name there. Invocation
+  by name works everywhere and is what the table above lists.
 - **Installation is verified by execution; entry-point discovery is not.** The Claude Code plugin
   path was run on 2026-11-27 — marketplace add, install, and a component inventory reporting the
   skill and its references. Every entry-point filename and path was read from the vendor's own

@@ -159,18 +159,26 @@ changes and the evidence for each, and again write nothing until you agree to th
 If either starts writing immediately, the skill was not loaded and the model is improvising. If the
 wrong one of the two runs, their descriptions are not separating cleanly — that is worth an issue.
 
-## Describing the task may not start the skill
+## Starting a skill by describing the task
 
-Asking in plain language — *"check whether the docs in this folder are still accurate"* — often does
-not invoke either skill, even on a correct install. On Claude Code this was observed four times in a
-row: in two different repositories, in English and in Korean, with both skills present in the session's
-own skill inventory at the time and summarized there in words matching the request.
+On Claude Code, asking in plain language — *"check whether the docs in this folder are still
+accurate"*, *"이 폴더에 지식베이스 만들어줘"* — starts the matching skill. Verified for both skills on
+2026-12-17. On Codex, Cursor and Hermes this has not been tested; invoke by name there.
 
-The likely reason is that these are methodology skills rather than capability skills. A model cannot
-read a PDF without a tool, so it reaches for one. It can approximate *"check the docs against the
-code"* unaided — so it does, and never consults the skill. What it skips is the part that matters:
-the baseline, the one approval gate, the evidence classification, and the separation of what it could
-not verify.
+Until 0.3.2 it did not work, and the reason is worth recording if you write skills of your own.
 
-Call the skill by name. If you want it to apply without being asked each time, the entry points it
-writes are the mechanism — they load with every session whether or not the skill does.
+Both descriptions used to say what the skill does. Four runs in a row — two repositories, English and
+Korean — the model read that, decided it could do the same, and handled the request itself. Both
+skills were listed in the session's own skill inventory at the time, summarized in words matching the
+request. Adding trigger words changed nothing.
+
+These are **methodology** skills, not capability skills. A model cannot read a PDF unaided, so it
+reaches for a tool. It can approximate *"check the docs against the code"*, so it does — and never
+consults the skill. What it skips is the part that matters: the baseline, the single approval gate,
+the evidence classification, and the separation of what it could not verify.
+
+So the descriptions now lead with **what an agent gets wrong without the skill** rather than with what
+the skill does. Both started on the first try after that change.
+
+Either way, the entry points these skills write are the mechanism for applying without being asked:
+they load with every session whether or not a skill does.
