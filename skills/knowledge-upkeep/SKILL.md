@@ -205,6 +205,20 @@ Report, separating what you **executed** from what you **confirmed by file layou
 **unverified**: what changed and why, what you left alone and why, what is still stale and what it
 would take to settle it.
 
+The report carries what changed, what you could not verify, and what you saw outside the agreed
+scope. Nothing else.
+
+Leave out every assessment of your own work — that the procedure was followed, that the result is
+good, that an earlier change turned out well. All three have been written in real reports: *"this
+case was handled exactly according to that section"*, *"if it were still in the old location the
+other tools could not have read it"*, *"overall the state is good"*. The first two tell the user
+nothing they can act on; the second is praise for past work offered as a finding. The third is an
+impression standing where a count belongs — *four of twenty-one documents had drifted* can be acted
+on, *good* cannot.
+
+A reader uses the report to decide what to do next. A sentence that gives them nothing to do is
+taking the place of one that would.
+
 ## References
 
 - `references/drift.md` — how to scope the check and find stale content.
