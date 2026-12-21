@@ -46,6 +46,33 @@ In this order. The early ones find real problems without judgment calls.
 - It was written in one sitting with everything else and never touched again, while the area it
   covers kept moving.
 
+## Describing documents and governing documents
+
+Before measuring a document against the material, settle which way the measurement runs.
+
+A **describing** document says what is true: architecture notes, runbooks, API references, module
+maps, onboarding guides. The material is the authority. Where they differ, the document is stale.
+
+A **governing** document says what should be true: coding standards, review policies, security
+rules, naming conventions, operating checklists. The document is the authority. Where they differ,
+the material is in violation — and editing the document to match would be erasing the rule and
+calling it maintenance.
+
+Telling them apart is usually easy from the verbs. *"Requests are retried three times"* describes.
+*"Retry at most three times"* governs. A document can switch between them paragraph by paragraph,
+so mark sections where it does.
+
+**Before suggesting that a rule be relaxed, find out whether anything else enforces it.** Look for a
+linter or formatter config, a CI step, an editor config, a pre-commit hook, a build plugin. If the
+rule lives in one of those too, changing only the prose leaves the tool enforcing the old rule: you
+have replaced a document-versus-code disagreement with a document-versus-tool one, which is harder
+to notice and no better. Report what the search found, including when it found nothing — that it
+was checked is part of the evidence.
+
+A count carries this finding better than an example does. *"The standard forbids X; there are 171
+of them in main"* tells the user whether they are looking at a few strays or an abandoned rule.
+Those two situations call for opposite decisions, and only the number separates them.
+
 ## What is not drift
 
 **The list itself is in `SKILL.md`, at step 2**, because that is where classification happens and a
