@@ -49,12 +49,18 @@ Read what the documents claim, check those claims against the material, and chan
    makes that promise checkable, and most work folders are not under version control.
 3. Read the index first. It tells you what the set claims to cover, and what it has stopped covering.
 4. Find the review dates. A document with no as-of date is the weakest evidence in the folder.
-5. Check the claims that are cheap to check: paths that no longer exist, links that do not resolve,
+5. **Decide what each document is for: describing or governing.** A document that records how the
+   work is done is measured against the work — where they differ, the document has drifted. A
+   document that sets how the work *should* be done — a coding standard, a policy, a checklist, an
+   operating rule — is not measured that way. There a difference means the work is breaking the
+   rule, and the document is the part that is right. Most sets hold both kinds, and a single
+   document often holds both: mark the sections, not only the files.
+6. Check the claims that are cheap to check: paths that no longer exist, links that do not resolve,
    documents missing from the index, index entries with no document, source-guide entries whose
    material has moved or changed format.
-6. Check what the workspace says happened since. In a Git repository, the commit history since the
+7. Check what the workspace says happened since. In a Git repository, the commit history since the
    last review date shows which areas moved; elsewhere, modification dates do.
-7. Record what you could not check, and why.
+8. Record what you could not check, and why.
 
 `references/drift.md` has how to scope this and the signals that find stale content fastest.
 
@@ -67,6 +73,14 @@ Show what you found as a list of specific changes, each with the evidence for it
 - **Missing** — work that is done here and documented nowhere. Name the material that shows the work
   happens: the files it produces, the commits that touch it, the records it leaves. Without that
   evidence it is not a finding, however reasonable the document would be to have.
+- **Unfollowed** — a governing document states a rule the material does not follow. This is not a
+  drifted document, and the fix is not to edit it. Count the violations, name a few with their
+  locations, and leave the text alone. Changing a rule is a decision about the work, and it is the
+  user's to make. Before you offer relaxing the wording as an option at all, check whether the same
+  rule is enforced somewhere else — a linter, a formatter config, a CI step, an editor config. If it
+  is, relaxing the prose settles nothing: it creates a second disagreement, this time between the
+  document and the tool, and you would be reporting that as drift resolved. Say what you found
+  either way, including that you looked and found nothing.
 - **Unchecked** — you could not verify it. Not a change, but the user should see it.
 
 Keep conclusions out of it where you have no evidence. "This looks old" is not a finding; "the path
@@ -93,9 +107,14 @@ they should decline spends their attention and makes the list look longer than i
 
 `references/drift.md` has the reasoning and the worked cases.
 
-Ask only what the list cannot settle: whether a missing topic is worth writing, which side is right
-when the document and the material disagree, and whether a stale document should be corrected, kept
-as history, or retired. Change nothing until the user answers.
+Ask only what the list cannot settle: whether a missing topic is worth writing, what to do where a
+describing document and the material disagree, and whether a stale document should be corrected,
+kept as history, or retired. Change nothing until the user answers.
+
+For an **Unfollowed** item the question has three answers, not two. The work can change, the rule
+can change, or it can become a task against the work and nothing here changes today. Put all three
+in front of the user. *"Which one is right?"* offers two and hides the one they are most likely to
+want.
 
 **What the user approves is the whole scope of this run.** Not a direction, not a starting point —
 the list itself. Anything you told them was already fine stays untouched, even when you later see it
