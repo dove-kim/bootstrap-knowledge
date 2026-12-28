@@ -85,15 +85,37 @@ After any fix, re-run the affected checks. A fix that breaks a link elsewhere is
 
 ## Checking non-disturbance
 
-In a Git workspace, `git status --short` and `git diff --stat` show exactly what changed. Outside Git,
-compare the modification times you recorded at step 1 against the current ones.
+> This section also exists in the other skill's `references/verify.md`. **A correction made in only
+> one of them is wrong until it is made in both.**
 
-**If you did not record a baseline, you cannot check this.** Say that, rather than reporting
-non-disturbance as confirmed. "I believe I changed nothing else" is a recollection, and this is the
-one claim in the report where the user has no way to catch you being wrong — a file quietly altered
-in a folder nobody versions may go unnoticed for months. Report it as unverified, say the baseline
-was not taken, and say what would have made it checkable. Do not take the baseline now: the current
-state already includes whatever you did.
+A clean tree at step 1 is what makes this checkable. `git status --short` and `git diff --stat` then
+show exactly what you changed, because everything they show is yours. Outside Git, compare the
+modification times you recorded at step 1.
+
+**On a tree that was already dirty, those two commands prove nothing.** A file that was already
+modified stays modified however much more you change it: the status letters cannot move, so the
+check passes whatever you did. A line count does move, but nothing in it separates your lines from
+the ones that were there when you arrived.
+
+So when the tree is not clean, take a **content** baseline at step 1 instead — `git diff` for the
+files you may touch, or a hash for each — kept outside the folder like every other working note of
+yours.
+
+Report non-disturbance as **executed** in exactly two cases: the tree was clean, or you took a
+content baseline and compared against it. Anything else is **unverified**, and say which it was —
+no baseline taken, or a baseline that could not settle the question.
+
+**When you cannot write the baseline outside the folder** — a sandboxed session often allows no
+path outside the workspace — do not fall back to writing it inside: that breaks a different rule and
+leaves a file of yours in the user's folder. Hold it instead: capture the full `git diff` of the
+files you may touch, verbatim, before your first edit, and keep it in front of you for the rest of
+the run. That is still a content baseline and still settles the question. Say in the report that it
+was held rather than written, so the user knows it did not survive the session.
+
+**If you cannot check it, say so.** *"I believe I changed nothing else"* is a recollection, and this
+is the one claim in the report where the user has no way to catch you being wrong — a file quietly
+altered in a folder nobody versions may go unnoticed for months. Say what would have made it
+checkable. Do not take the baseline now: the current state already includes whatever you did.
 
 ## Read-only link check
 
