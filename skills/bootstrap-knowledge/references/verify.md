@@ -47,6 +47,11 @@ The Content and Structure items below check, after the fact, the writing convent
       only when no `CLAUDE.md` is present at or above the working directory.
 
 **Self-maintenance**
+
+> This list also exists in `knowledge-upkeep/references/verify.md`. The two skills install
+> independently, so neither can reference the other's files. **A correction made in only one of
+> them is wrong until it is made in both.**
+
 - [ ] The canonical entry point lists the conditions that leave a document out of date — not only a
       link to the maintenance document.
 - [ ] Each condition names which document goes stale.

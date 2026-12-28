@@ -48,7 +48,10 @@ Read what the documents claim, check those claims against the material, and chan
    the folder. Step 5 promises the user that nothing changed outside the agreed list; this is what
    makes that promise checkable, and most work folders are not under version control.
 3. Read the index first. It tells you what the set claims to cover, and what it has stopped covering.
-4. Find the review dates. A document with no as-of date is the weakest evidence in the folder.
+4. Find the review dates — when each document was last checked against the material. This is not
+   the same as an as-of date, which fixes the moment a figure or a status describes. A rule
+   document needs no as-of date and still needs a review date; `references/verify.md` separates
+   them. A document with neither is the weakest evidence in the folder.
 5. **Decide what each document is for: describing or governing.** A document that records how the
    work is done is measured against the work — where they differ, the document has drifted. A
    document that sets how the work *should* be done — a coding standard, a policy, a checklist, an
@@ -193,6 +196,12 @@ approach that, say so.
 `references/adopt.md` covers wiring a documentation system this skill did not create, including the
 verified per-tool filenames and the thin-pointer templates.
 
+**When you have written or repaired the conditions that keep a document current, check what you
+wrote against the six-item list in `references/verify.md` before moving on.** A clause that reads
+well and fires on every task is obeyed on none, and leaves the workspace exactly where it was while
+looking like the problem was solved. The same six checks apply to a clause that was already there:
+if it fails them, that is a finding, and the evidence is the failing line.
+
 ## Step 5 — Verify and report
 
 - Every link resolves, including relative paths from the file it sits in.
@@ -242,3 +251,5 @@ taking the place of one that would.
 
 - `references/drift.md` — how to scope the check and find stale content.
 - `references/adopt.md` — wiring entry points onto documentation this skill did not create.
+- `references/verify.md` — the self-maintenance checklist, as-of versus review dates, and the
+  checks that structural tools cannot run.
