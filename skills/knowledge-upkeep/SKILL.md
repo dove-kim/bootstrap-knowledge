@@ -42,10 +42,13 @@ Read what the documents claim, check those claims against the material, and chan
 
 1. Locate the documentation: the hub or `docs/` directory, its index, and any `AGENTS.md`,
    `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `GEMINI.md` already present.
-2. **Take a baseline you can check against later.** In a Git workspace, the repository is one —
-   note whether the tree is clean before you start. Everywhere else, record the paths and
-   modification times of the documentation and anything you may touch, and keep that record outside
-   the folder. Step 5 promises the user that nothing changed outside the agreed list; this is what
+2. **Take a baseline you can check against later.** In a Git workspace, check first whether the
+   tree is clean. If it is, the repository is the baseline. **If it is not, take a content baseline
+   for anything you may touch** — `git diff` for those files, or a hash for each — because on a
+   dirty tree the status letters cannot move and so prove nothing. Everywhere else, record the
+   paths and modification times of the documentation and anything you may touch. Keep every such
+   record outside the folder — and where the session will not let you write outside it, hold the
+   baseline in front of you for the rest of the run rather than writing it inside. Step 5 promises the user that nothing changed outside the agreed list; this is what
    makes that promise checkable, and most work folders are not under version control.
 3. Read the index first. It tells you what the set claims to cover, and what it has stopped covering.
 4. Find the review dates — when each document was last checked against the material. This is not
@@ -196,11 +199,16 @@ approach that, say so.
 `references/adopt.md` covers wiring a documentation system this skill did not create, including the
 verified per-tool filenames and the thin-pointer templates.
 
-**When you have written or repaired the conditions that keep a document current, check what you
-wrote against the six-item list in `references/verify.md` before moving on.** A clause that reads
-well and fires on every task is obeyed on none, and leaves the workspace exactly where it was while
-looking like the problem was solved. The same six checks apply to a clause that was already there:
-if it fails them, that is a finding, and the evidence is the failing line.
+**When you have written or repaired the conditions that keep a document current, open
+`references/verify.md` and check what you wrote against its six-item list before moving on.** Open
+the file; do not work from memory of what the list contains. A clause that reads well and fires on
+every task is obeyed on none, and leaves the workspace exactly where it was while looking like the
+problem was solved. The same six checks apply to a clause that was already there: if it fails them,
+that is a finding, and the evidence is the failing line.
+
+**Then say in the report which of the six it passes.** Not that you checked — which ones. A clause
+you wrote and did not check is the one piece of this work with nobody left to catch it: the user
+reads a maintenance section that looks finished, and the next run treats it as settled.
 
 ## Step 5 — Verify and report
 
@@ -212,13 +220,16 @@ if it fails them, that is a finding, and the evidence is the failing line.
   the material never showed happening, and no item the user had to decline because you argued
   against it yourself.
 - Nothing changed outside the agreed list — `git status --short` and `git diff --stat` in a Git
-  workspace, the step 1 baseline elsewhere. With no baseline this check cannot be run: report
-  non-disturbance as unverified and say the baseline was not taken, rather than asserting it from
-  memory.
+  workspace that was clean at step 1, the step 1 content baseline if it was not, the recorded
+  modification times elsewhere. On a dirty tree the status letters cannot move, so that comparison
+  is not evidence; `references/verify.md` says when this may be reported as executed. With no usable
+  baseline, report non-disturbance as unverified and say why, rather than asserting it from memory.
 - No working file of yours was written inside the folder at any point, including one you created
   and deleted again during step 1.
 - Entry points sit at their documented filenames and point at the canonical source, the canonical
   file says when a document goes out of date, and the tools the user runs can all reach it.
+- Any self-maintenance clause you wrote or repaired was checked against the six items in
+  `references/verify.md`, with the file open, and the report names which of the six it passes.
 
 Then check the report against the approval, line by line: **every change you are about to report is
 one the user approved, and every file you touched belongs to an approved item.** A change that
