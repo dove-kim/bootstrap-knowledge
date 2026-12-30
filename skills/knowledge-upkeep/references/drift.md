@@ -88,7 +88,11 @@ Why these are hard to drop, in order of how often they slip through:
   find the material showing the work still happens.
 - **Content worth gathering into one place.** It reads like an improvement and often is — but it is
   a reorganization, not drift, and it has its own approval. The giveaway: nothing is wrong, you
-  would just arrange it differently.
+  would just arrange it differently. This is the one entry on the list that is not simply dropped.
+  Where the duplication costs something you can state — the same procedure in three documents, so
+  every change has to be made three times — it goes under **Out of scope** at step 2, named and
+  left undone. Where the only argument for it is that you would arrange it differently, drop it
+  like the rest.
 - **A naming or layout choice you would have made differently.** You are checking someone else's
   documentation against the work, not against your preferences.
 - **A short document.** Brevity is not incompleteness. A document that says what it needs to is done.
