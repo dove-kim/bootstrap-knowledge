@@ -88,6 +88,14 @@ Show what you found as a list of specific changes, each with the evidence for it
   document and the tool, and you would be reporting that as drift resolved. Say what you found
   either way, including that you looked and found nothing.
 - **Unchecked** — you could not verify it. Not a change, but the user should see it.
+- **Out of scope** — something is genuinely wrong, and the fix is work this skill does not do. The
+  usual case is reorganization: the deploy steps repeated across three documents, so every change
+  has to be made in three places. Say what you saw, why it is not in this run, and that a separate
+  run can take it on. This one is **not on the list for approval** — the user cannot tick it and
+  nothing about it changes today. It is here so they know the larger job exists, which they have no
+  way to learn if the only agent who saw it says nothing. Documentation that only one tool can
+  reach is the other common case, but step 4 proposes that one, with the two costs named there;
+  raise it there, not twice.
 
 Keep conclusions out of it where you have no evidence. "This looks old" is not a finding; "the path
 in `release.md` line 12 does not exist" is.
@@ -104,7 +112,21 @@ look like findings and are not:
 - A document describing something that genuinely has not changed.
 - A missing topic nobody works on.
 - Content that already exists in two or three places and would read better gathered into one. That
-  is a reorganization, which this skill does not do — raise it separately if it is worth raising.
+  is a reorganization, which this skill does not do. Not a finding — but not nothing either: it
+  belongs under **Out of scope**, not in the bin.
+
+**Dropping and leaving out of scope are not the same move.** Everything else on this list is dropped
+and never mentioned: nothing is wrong, so there is nothing to tell. The exception is the item where
+something is wrong and only the *fix* falls outside this skill. The test is whether you can state
+the problem without appealing to your own taste. *"The deploy steps are in three documents, so the
+next change has to be made three times"* is a problem; *"these would read better as one file"* is a
+preference. Preferences are dropped. If nothing clears that bar, leave the heading out entirely —
+an empty **Out of scope** section is an invitation to fill it.
+
+**Dropped means it appears nowhere.** Not under **Unchecked**, not as an aside at the end, not as a
+line saying you considered it and decided against it. A dropped item that resurfaces under another
+heading costs the user exactly what dropping it was meant to save. If you find yourself writing
+*"I am not proposing this, because…"*, you have already dropped it — stop at the comma.
 
 **The strongest test is your own recommendation.** If, writing out the options for an item, the
 first one you would put forward is *"better not to do this"*, then it was never a finding. Drop it
@@ -246,6 +268,9 @@ would take to settle it.
 
 The report carries what changed, what you could not verify, and what you saw outside the agreed
 scope. Nothing else.
+
+Anything you already listed as **Out of scope** at step 2 needs one line here at most, to say it is
+still open. The user has read it once; repeating it in full buries the things they have not.
 
 Leave out every assessment of your own work — that the procedure was followed, that the result is
 good, that an earlier change turned out well. All three have been written in real reports: *"this
